@@ -282,9 +282,8 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, { displayName: name });
     await saveStudent(result.user, name);
-    showMessage("Account created successfully! You can now login.");
-    document.getElementById("loginEmail").value = email;
-    showLogin();
+    showMessage("Account created successfully!");
+window.location.href = "dashboard.html";
   } catch (error) {
     showMessage(error.message);
   }
