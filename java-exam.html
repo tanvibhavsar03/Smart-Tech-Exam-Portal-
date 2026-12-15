@@ -7,261 +7,686 @@
 <title>Java Online Examination | Smart Tech Exam Portal</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f4f0ff;color:#29213d;padding:16px}
-.container{max-width:850px;margin:auto}
-header{background:#7654c8;color:white;padding:20px;border-radius:14px;margin-bottom:18px}
-header h2{margin-bottom:7px}
-.info,.question-box,.result{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #00000010}
-.info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#timer{font-weight:bold;color:#b42318}
-#questionNo{color:#7654c8;font-weight:bold;margin-bottom:14px}
-#question{font-size:19px;margin-bottom:18px}
-.option{display:block;border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0;cursor:pointer}
-.option input{margin-right:9px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-button{border:0;border-radius:9px;padding:12px 17px;cursor:pointer;font-weight:bold}
-.primary{background:#7654c8;color:white}
-.secondary{background:#eee8ff;color:#4d328e}
-.warning{background:#fff0d9;color:#8a4b00}
-.danger{background:#d94343;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.result{text-align:center}
-.hidden{display:none}
-.review-item{text-align:left;border-bottom:1px solid #eee;padding:12px 0}
-.small{font-size:13px;color:#655d70;margin-top:8px}
-@media(max-width:500px){body{padding:10px}header,.info,.question-box,.result{padding:15px}#question{font-size:17px}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f0ff;
+  color: #29213d;
+  padding: 16px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  background: #7654c8;
+  color: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+header h2 {
+  margin-bottom: 7px;
+}
+
+.info, .question-box, .result {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#timer {
+  font-weight: bold;
+  color: #b42318;
+}
+
+#questionNo {
+  color: #7654c8;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+#question {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.option {
+  display: block;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.option input {
+  margin-right: 9px;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #7654c8;
+  color: white;
+}
+
+.secondary {
+  background: #eee8ff;
+  color: #4d328e;
+}
+
+.warning {
+  background: #fff0d9;
+  color: #8a4b00;
+}
+
+.danger {
+  background: #d94343;
+  color: white;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.result {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.review-item {
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #655d70;
+  margin-top: 8px;
+}
+
+#answerReview {
+  margin-top: 20px;
+}
+
+#saveStatus {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+@media(max-width:500px) {
+  body {
+    padding: 10px;
+  }
+
+  header, .info, .question-box, .result {
+    padding: 15px;
+  }
+
+  #question {
+    font-size: 17px;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
-<h2>SMART TECH EXAM PORTAL</h2>
-<p>Java Online Examination</p>
+  <h2>SMART TECH EXAM PORTAL</h2>
+  <p>Java Online Examination</p>
 </header>
 
 <div class="info">
-<div><b>Subject:</b> Java</div>
-<div><b>Total Questions:</b> 20</div>
-<div><b>Duration:</b> 30 Minutes</div>
-<div id="timer">Time: 30:00</div>
+  <div><b>Subject:</b> Java</div>
+  <div><b>Total Questions:</b> 20</div>
+  <div><b>Duration:</b> 30 Minutes</div>
+  <div id="timer">Time: 30:00</div>
 </div>
 
 <div id="examArea">
-<div class="question-box">
-<div id="questionNo"></div>
-<h3 id="question"></h3>
-<div id="options"></div>
+  <div class="question-box">
 
-<div class="actions">
-<button class="secondary" onclick="previousQuestion()">Previous</button>
-<button class="primary" onclick="nextQuestion()">Next</button>
-<button class="warning" onclick="toggleReview()">Mark for Review</button>
-<button class="danger" onclick="submitExam(false)">Submit Exam</button>
-</div>
-<p class="small" id="reviewStatus"></p>
-</div>
+    <div id="questionNo"></div>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <div class="actions">
+      <button class="secondary" onclick="previousQuestion()">Previous</button>
+      <button class="primary" onclick="nextQuestion()">Next</button>
+      <button class="warning" onclick="toggleReview()">Mark for Review</button>
+      <button class="danger" onclick="submitExam(false)">Submit Exam</button>
+    </div>
+
+    <p class="small" id="reviewStatus"></p>
+
+  </div>
 </div>
 
 <div id="resultArea" class="result hidden">
-<h2>Examination Result</h2>
-<h3 id="score"></h3>
-<p id="details"></p>
-<div id="answerReview"></div>
-<button class="primary" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+
+  <h2>Examination Result</h2>
+
+  <h3 id="score"></h3>
+
+  <p id="details"></p>
+
+  <p id="saveStatus"></p>
+
+  <div id="answerReview"></div>
+
+  <button class="primary" onclick="location.href='dashboard.html'">
+    Back to Dashboard
+  </button>
+
 </div>
 
 </div>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+// FIREBASE IMPORTS - VERSION 12.6.0
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
- getFirestore,collection,addDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
- apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
- authDomain: "smart-tech-exam-portal.firebaseapp.com",
- projectId: "smart-tech-exam-portal",
- storageBucket: "smart-tech-exam-portal.firebasestorage.app",
- messagingSenderId: "775962726286",
- appId: "1:775962726286:web:653a9015e0cf843f591edf"
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
+  authDomain: "smart-tech-exam-portal.firebaseapp.com",
+  projectId: "smart-tech-exam-portal",
+  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+  messagingSenderId: "775962726286",
+  appId: "1:775962726286:web:653a9015e0cf843f591edf"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
 
-const questions=[
-{q:"Who developed Java?",o:["Microsoft","Sun Microsystems","Google","IBM"],a:1},
-{q:"Java is a ______ language.",o:["Procedural","Object-oriented","Machine","Assembly"],a:1},
-{q:"Which keyword is used to create a class?",o:["class","Class","create","new"],a:0},
-{q:"Which method is the entry point of Java?",o:["start()","run()","main()","init()"],a:2},
-{q:"Which symbol ends a Java statement?",o:[":",";","!","."],a:1},
-{q:"Which data type stores true or false?",o:["int","char","boolean","float"],a:2},
-{q:"Which keyword creates an object?",o:["class","new","this","static"],a:1},
-{q:"Which is not a primitive data type?",o:["int","boolean","String","char"],a:2},
-{q:"Which loop executes at least once?",o:["for","while","do-while","foreach"],a:2},
-{q:"Which keyword is used for inheritance?",o:["implements","extends","inherits","super"],a:1},
-{q:"Which keyword prevents inheritance?",o:["static","final","private","void"],a:1},
-{q:"Which package is imported automatically?",o:["java.util","java.io","java.lang","java.net"],a:2},
-{q:"Which operator compares equality?",o:["=","==","!=","<="],a:1},
-{q:"Array indexing starts from?",o:["0","1","-1","2"],a:0},
-{q:"Which block handles exceptions?",o:["try","catch","finally","All of these"],a:3},
-{q:"Which keyword refers to the current object?",o:["super","this","self","current"],a:1},
-{q:"Which method converts a string to integer?",o:["Integer.parseInt()","String.toInt()","parse.String()","int.value()"],a:0},
-{q:"Which collection does not allow duplicate elements?",o:["List","Set","ArrayList","Vector"],a:1},
-{q:"Which keyword is used to inherit an interface?",o:["extends","implements","interface","import"],a:1},
-{q:"JVM stands for?",o:["Java Variable Method","Java Virtual Machine","Java Verified Mode","Joint Virtual Machine"],a:1}
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+// JAVA QUESTIONS
+
+const questions = [
+
+{
+  q: "Who developed Java?",
+  o: ["Microsoft", "Sun Microsystems", "Google", "IBM"],
+  a: 1
+},
+
+{
+  q: "Java is a ______ language.",
+  o: ["Procedural", "Object-oriented", "Machine", "Assembly"],
+  a: 1
+},
+
+{
+  q: "Which keyword is used to create a class?",
+  o: ["class", "Class", "create", "new"],
+  a: 0
+},
+
+{
+  q: "Which method is the entry point of Java?",
+  o: ["start()", "run()", "main()", "init()"],
+  a: 2
+},
+
+{
+  q: "Which symbol ends a Java statement?",
+  o: [":", ";", "!", "."],
+  a: 1
+},
+
+{
+  q: "Which data type stores true or false?",
+  o: ["int", "char", "boolean", "float"],
+  a: 2
+},
+
+{
+  q: "Which keyword creates an object?",
+  o: ["class", "new", "this", "static"],
+  a: 1
+},
+
+{
+  q: "Which is not a primitive data type?",
+  o: ["int", "boolean", "String", "char"],
+  a: 2
+},
+
+{
+  q: "Which loop executes at least once?",
+  o: ["for", "while", "do-while", "foreach"],
+  a: 2
+},
+
+{
+  q: "Which keyword is used for inheritance?",
+  o: ["implements", "extends", "inherits", "super"],
+  a: 1
+},
+
+{
+  q: "Which keyword prevents inheritance?",
+  o: ["static", "final", "private", "void"],
+  a: 1
+},
+
+{
+  q: "Which package is imported automatically?",
+  o: ["java.util", "java.io", "java.lang", "java.net"],
+  a: 2
+},
+
+{
+  q: "Which operator compares equality?",
+  o: ["=", "==", "!=", "<="],
+  a: 1
+},
+
+{
+  q: "Array indexing starts from?",
+  o: ["0", "1", "-1", "2"],
+  a: 0
+},
+
+{
+  q: "Which block handles exceptions?",
+  o: ["try", "catch", "finally", "All of these"],
+  a: 3
+},
+
+{
+  q: "Which keyword refers to the current object?",
+  o: ["super", "this", "self", "current"],
+  a: 1
+},
+
+{
+  q: "Which method converts a string to integer?",
+  o: [
+    "Integer.parseInt()",
+    "String.toInt()",
+    "parse.String()",
+    "int.value()"
+  ],
+  a: 0
+},
+
+{
+  q: "Which collection does not allow duplicate elements?",
+  o: ["List", "Set", "ArrayList", "Vector"],
+  a: 1
+},
+
+{
+  q: "Which keyword is used to inherit an interface?",
+  o: ["extends", "implements", "interface", "import"],
+  a: 1
+},
+
+{
+  q: "JVM stands for?",
+  o: [
+    "Java Variable Method",
+    "Java Virtual Machine",
+    "Java Verified Mode",
+    "Joint Virtual Machine"
+  ],
+  a: 1
+}
+
 ];
 
-let current=0;
-let answers={};
-let marked=new Set();
-let currentUser=null;
-let submitted=false;
-let remaining=1800;
-let timerInterval=null;
 
-const $=id=>document.getElementById(id);
+// EXAM VARIABLES
 
-function showQuestion(){
- const item=questions[current];
- $("questionNo").textContent=`Question ${current+1} of ${questions.length}`;
- $("question").textContent=item.q;
- $("options").innerHTML="";
+let current = 0;
+let answers = {};
+let marked = new Set();
+let currentUser = null;
+let submitted = false;
+let remaining = 1800;
+let timerInterval = null;
 
- item.o.forEach((option,index)=>{
-  const label=document.createElement("label");
-  label.className="option";
+const $ = id => document.getElementById(id);
 
-  const radio=document.createElement("input");
-  radio.type="radio";
-  radio.name="answer";
-  radio.value=index;
-  radio.checked=answers[current]===index;
 
-  radio.addEventListener("change",()=>{
-   answers[current]=index;
+// DISPLAY QUESTION
+
+function showQuestion() {
+
+  const item = questions[current];
+
+  $("questionNo").textContent =
+    `Question ${current + 1} of ${questions.length}`;
+
+  $("question").textContent = item.q;
+
+  $("options").innerHTML = "";
+
+  item.o.forEach((option, index) => {
+
+    const label = document.createElement("label");
+
+    label.className = "option";
+
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = index;
+    radio.checked = answers[current] === index;
+
+    radio.addEventListener("change", () => {
+      answers[current] = index;
+    });
+
+    label.append(
+      radio,
+      document.createTextNode(option)
+    );
+
+    $("options").appendChild(label);
+
   });
 
-  label.append(radio,document.createTextNode(option));
-  $("options").appendChild(label);
- });
+  $("reviewStatus").textContent =
+    marked.has(current) ? "Marked for review" : "";
 
- $("reviewStatus").textContent=marked.has(current)?"Marked for review":"";
 }
 
-window.nextQuestion=()=>{
- if(current<questions.length-1){current++;showQuestion();}
+
+// NEXT QUESTION
+
+window.nextQuestion = () => {
+
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  }
+
 };
 
-window.previousQuestion=()=>{
- if(current>0){current--;showQuestion();}
+
+// PREVIOUS QUESTION
+
+window.previousQuestion = () => {
+
+  if (current > 0) {
+    current--;
+    showQuestion();
+  }
+
 };
 
-window.toggleReview=()=>{
- if(marked.has(current))marked.delete(current);
- else marked.add(current);
- showQuestion();
-};
 
-function updateTimer(){
- const min=Math.floor(remaining/60);
- const sec=remaining%60;
- $("timer").textContent=`Time: ${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+// MARK FOR REVIEW
 
- if(remaining<=0){
-  clearInterval(timerInterval);
-  submitExam(true);
-  return;
- }
- remaining--;
-}
+window.toggleReview = () => {
 
-window.submitExam=async(autoSubmit)=>{
- if(submitted||!currentUser)return;
+  if (marked.has(current)) {
+    marked.delete(current);
+  } else {
+    marked.add(current);
+  }
 
- if(!autoSubmit && !confirm("Are you sure you want to submit the exam?"))return;
-
- submitted=true;
- clearInterval(timerInterval);
-
- let correct=0;
- let wrong=0;
- let unanswered=0;
-
- questions.forEach((q,i)=>{
-  if(answers[i]===undefined)unanswered++;
-  else if(answers[i]===q.a)correct++;
-  else wrong++;
- });
-
- const percentage=Math.round(correct/questions.length*100);
-
- $("examArea").classList.add("hidden");
- $("resultArea").classList.remove("hidden");
-
- $("score").textContent=`Your Score: ${correct}/${questions.length}`;
- $("details").textContent=`Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
-
- $("answerReview").innerHTML="<h3>Answer Review</h3>";
-
- questions.forEach((q,i)=>{
-  const div=document.createElement("div");
-  div.className="review-item";
-
-  const title=document.createElement("b");
-  title.textContent=`Q${i+1}. ${q.q}`;
-
-  const chosen=document.createElement("p");
-  chosen.textContent="Your answer: "+(answers[i]===undefined?"Not answered":q.o[answers[i]]);
-
-  const correctAnswer=document.createElement("p");
-  correctAnswer.textContent="Correct answer: "+q.o[q.a];
-
-  div.append(title,chosen,correctAnswer);
-  $("answerReview").appendChild(div);
- });
-
- try{
-  await addDoc(collection(db,"examResults"),{
-   uid:currentUser.uid,
-   studentName:currentUser.displayName||"",
-   email:currentUser.email,
-   subject:"Java",
-   totalQuestions:20,
-   correct:correct,
-   wrong:wrong,
-   unanswered:unanswered,
-   percentage:percentage,
-   submittedAt:serverTimestamp(),
-   timeExpired:autoSubmit
-  });
-  $("details").textContent+=" | Result saved successfully.";
- }catch(error){
-  $("details").textContent+=" | Result could not be saved: "+error.message;
- }
-};
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  currentUser=user;
   showQuestion();
-  updateTimer();
-  timerInterval=setInterval(updateTimer,1000);
- }else{
-  location.replace("auth.html");
- }
+
+};
+
+
+// TIMER
+
+function updateTimer() {
+
+  const min = Math.floor(remaining / 60);
+  const sec = remaining % 60;
+
+  $("timer").textContent =
+    `Time: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+
+  if (remaining <= 0) {
+
+    clearInterval(timerInterval);
+
+    submitExam(true);
+
+    return;
+
+  }
+
+  remaining--;
+
+}
+
+
+// SUBMIT EXAM
+
+window.submitExam = async (autoSubmit) => {
+
+  if (submitted || !currentUser) return;
+
+  if (!autoSubmit &&
+      !confirm("Are you sure you want to submit the exam?")) {
+    return;
+  }
+
+  submitted = true;
+
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+
+
+  // CALCULATE RESULT
+
+  questions.forEach((q, i) => {
+
+    if (answers[i] === undefined) {
+      unanswered++;
+    }
+
+    else if (answers[i] === q.a) {
+      correct++;
+    }
+
+    else {
+      wrong++;
+    }
+
+  });
+
+
+  const percentage =
+    Math.round((correct / questions.length) * 100);
+
+
+  // DISPLAY RESULT
+
+  $("examArea").classList.add("hidden");
+
+  $("resultArea").classList.remove("hidden");
+
+  $("score").textContent =
+    `Your Score: ${correct}/${questions.length}`;
+
+  $("details").textContent =
+    `Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
+
+
+  // ANSWER REVIEW
+
+  $("answerReview").innerHTML = "<h3>Answer Review</h3>";
+
+  questions.forEach((q, i) => {
+
+    const div = document.createElement("div");
+
+    div.className = "review-item";
+
+    const title = document.createElement("b");
+
+    title.textContent = `Q${i + 1}. ${q.q}`;
+
+    const chosen = document.createElement("p");
+
+    chosen.textContent =
+      "Your answer: " +
+      (answers[i] === undefined
+        ? "Not answered"
+        : q.o[answers[i]]);
+
+    const correctAnswer = document.createElement("p");
+
+    correctAnswer.textContent =
+      "Correct answer: " + q.o[q.a];
+
+    div.append(title, chosen, correctAnswer);
+
+    $("answerReview").appendChild(div);
+
+  });
+
+
+  // SAVE RESULT TO FIRESTORE
+
+  $("saveStatus").textContent = "Saving result...";
+
+  try {
+
+    await addDoc(collection(db, "examResults"), {
+
+      uid: currentUser.uid,
+
+      studentName: currentUser.displayName || "",
+
+      email: currentUser.email,
+
+      subject: "Java",
+
+      totalQuestions: 20,
+
+      correct: correct,
+
+      wrong: wrong,
+
+      unanswered: unanswered,
+
+      percentage: percentage,
+
+      submittedAt: serverTimestamp(),
+
+      timeExpired: autoSubmit
+
+    });
+
+    $("saveStatus").textContent =
+      "Result saved successfully!";
+
+  }
+
+  catch (error) {
+
+    console.error("Result saving error:", error);
+
+    $("saveStatus").textContent =
+      "Result could not be saved. " + error.message;
+
+  }
+
+};
+
+
+// CHECK LOGIN STATUS
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+
+    currentUser = user;
+
+    showQuestion();
+
+    updateTimer();
+
+    timerInterval = setInterval(updateTimer, 1000);
+
+  }
+
+  else {
+
+    location.replace("auth.html");
+
+  }
+
 });
+
 </script>
+
 </body>
 </html>
