@@ -25,17 +25,16 @@ body {
   margin: auto;
 }
 
-header {
+header, .exam-card, .result {
   background: white;
-  padding: 20px;
+  padding: 22px;
   border-radius: 15px;
   margin-bottom: 18px;
   box-shadow: 0 4px 15px #60418f12;
 }
 
-header h1 {
+header h1, .result h2 {
   color: #8061b5;
-  font-size: 23px;
 }
 
 header p {
@@ -60,9 +59,7 @@ header p {
   font-weight: 700;
 }
 
-.timer {
-  color: #a33352;
-}
+.timer { color: #a33352; }
 
 .progress {
   height: 8px;
@@ -76,21 +73,12 @@ header p {
   height: 100%;
   width: 0%;
   background: #8061b5;
-  transition: width .2s;
-}
-
-.exam-card {
-  background: white;
-  padding: 24px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px #60418f12;
 }
 
 .question-top {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
   margin-bottom: 22px;
 }
 
@@ -139,11 +127,6 @@ header p {
   background: #f3edff;
 }
 
-.option:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
 .navigation {
   display: flex;
   gap: 10px;
@@ -183,22 +166,11 @@ header p {
   line-height: 1.8;
 }
 
-.result {
-  display: none;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  margin-top: 18px;
-}
+.result { display: none; }
 
-.result h2 {
-  color: #8061b5;
-  margin-bottom: 15px;
-}
+.result h2 { margin-bottom: 15px; }
 
-.result p {
-  margin: 10px 0;
-}
+.result p { margin: 10px 0; }
 
 .review-item {
   padding: 14px 0;
@@ -229,7 +201,7 @@ header p {
 
 @media(max-width:500px) {
   body { padding: 10px; }
-  .exam-card { padding: 17px; }
+  .exam-card, header, .result { padding: 17px; }
   header h1 { font-size: 20px; }
   .question { font-size: 17px; }
 }
@@ -264,17 +236,16 @@ header p {
   </div>
 
   <div class="question" id="questionText"></div>
-
   <div id="options"></div>
 
   <div class="navigation">
     <button class="prev" onclick="previousQuestion()">Previous</button>
     <button class="next" onclick="nextQuestion()">Next</button>
-    <button class="submit" onclick="submitExam(false)">Submit Exam</button>
+    <button class="submit" id="submitBtn"
+      onclick="submitExam(false)">Submit Exam</button>
   </div>
 
   <div class="status" id="status"></div>
-
 </div>
 
 <div class="result" id="result">
@@ -284,6 +255,7 @@ header p {
   <p id="correctCount"></p>
   <p id="wrongCount"></p>
   <p id="unansweredCount"></p>
+  <p id="saveStatus">Saving result...</p>
 
   <h3 style="margin-top:25px;color:#8061b5">
     Answer Review
@@ -299,9 +271,15 @@ header p {
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getAuth, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import { getFirestore, collection, addDoc, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
@@ -315,16 +293,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-  let currentUser = null;
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    currentUser = user;
-  } else {
-    window.location.href = "auth.html";
-  }
-});
-  const questions = [
+let currentUser = null;
+
+const questions = [
   {
     q: "Which keyword is used to create a class in Java?",
     o: ["function", "class", "define", "object"],
@@ -467,6 +439,7 @@ function showQuestion() {
   });
 
   const reviewBtn = document.getElementById("reviewBtn");
+
   reviewBtn.textContent = marked[current]
     ? "★ Marked for Review"
     : "☆ Mark for Review";
@@ -482,7 +455,7 @@ function showQuestion() {
     " | Marked for Review: " + reviewCount;
 
   document.getElementById("progressBar").style.width =
-    (attempted / 20 * 100) + "%";
+    (attempted / questions.length * 100) + "%";
 }
 
 function nextQuestion() {
@@ -521,8 +494,9 @@ function updateTimer() {
   timeLeft--;
 }
 
-function submitExam(autoSubmit) {
-  if (submitted) return;
+async function submitExam(autoSubmit) {
+
+  if (submitted || !currentUser) return;
 
   if (!autoSubmit) {
     const confirmSubmit = confirm(
@@ -534,6 +508,8 @@ function submitExam(autoSubmit) {
 
   submitted = true;
   clearInterval(timerInterval);
+
+  document.getElementById("submitBtn").disabled = true;
 
   let correct = 0;
   let wrong = 0;
@@ -605,12 +581,49 @@ function submitExam(autoSubmit) {
   });
 
   window.scrollTo(0, 0);
+
+  try {
+    await addDoc(collection(db, "examResults"), {
+      uid: currentUser.uid,
+      studentName: currentUser.displayName || "",
+      email: currentUser.email || "",
+      subject: "Java",
+      totalQuestions: questions.length,
+      correct: correct,
+      wrong: wrong,
+      unanswered: unanswered,
+      percentage: Number(percentage.toFixed(2)),
+      submittedAt: serverTimestamp(),
+      timeExpired: autoSubmit
+    });
+
+    document.getElementById("saveStatus").textContent =
+      "Result saved successfully!";
+
+  } catch (error) {
+    console.error("Result saving error:", error);
+
+    document.getElementById("saveStatus").textContent =
+      "Result could not be saved. Please check Firebase rules.";
+  }
 }
 
-showQuestion();
-updateTimer();
+window.toggleReview = toggleReview;
+window.previousQuestion = previousQuestion;
+window.nextQuestion = nextQuestion;
+window.submitExam = submitExam;
 
-timerInterval = setInterval(updateTimer, 1000);
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    currentUser = user;
+    showQuestion();
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  } else {
+    window.location.href = "auth.html";
+  }
+});
+
 </script>
 
 </body>
