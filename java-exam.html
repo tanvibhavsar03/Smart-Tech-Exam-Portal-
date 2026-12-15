@@ -315,6 +315,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  const questions = [
   {
     q: "Which keyword is used to create a class in Java?",
     o: ["function", "class", "define", "object"],
