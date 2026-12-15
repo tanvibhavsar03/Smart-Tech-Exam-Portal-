@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | Smart Tech Exam Portal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#eee4ff,#faf7ff,#e5d8fa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px #60418f20;
+}
+
+.logo {
+  text-align: center;
+  color: #8061b5;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.subtitle {
+  text-align: center;
+  color: #756b83;
+  font-size: 13px;
+  margin: 6px 0 25px;
+}
+
+.tabs {
+  display: flex;
+  background: #f3edff;
+  padding: 5px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #60418f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #8061b5;
+  color: white;
+}
+
+h2 {
+  color: #302742;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #51465f;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ded2f0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #8061b5;
+}
+
+.main-btn, .google-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 19px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.main-btn {
+  background: #8061b5;
+  color: white;
+}
+
+.google-btn {
+  background: white;
+  border: 1px solid #ded2f0;
+  color: #302742;
+  margin-top: 12px;
+}
+
+.divider {
+  text-align: center;
+  color: #92879e;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.message {
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+  color: #60418f;
+  overflow-wrap: anywhere;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  color: #8061b5;
+  text-decoration: none;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">✦ SMART TECH</div>
+  <div class="subtitle">EXAM PORTAL • Student Account</div>
+
+  <div class="tabs">
+    <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+    <button id="registerTab" onclick="showRegister()">Register</button>
+  </div>
+
+  <div id="loginForm">
+    <h2>Welcome Back!</h2>
+
+    <label>Email Address</label>
+    <input type="email" id="loginEmail" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="Enter password">
+
+    <button class="main-btn" id="loginBtn">Login to Account</button>
+
+    <div class="divider">OR</div>
+    <button class="google-btn" id="googleBtn">Continue with Google</button>
+  </div>
+
+  <div id="registerForm" hidden>
+    <h2>Create Student Account</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="regName" placeholder="Enter full name">
+
+    <label>Email Address</label>
+    <input type="email" id="regEmail" placeholder="Enter email">
+
+    <label>Password</label>
+    <input type="password" id="regPassword" placeholder="Minimum 6 characters">
+
+    <button class="main-btn" id="registerBtn">Create Account</button>
+
+    <div class="divider">OR</div>
+    <button class="google-btn" id="googleRegisterBtn">Continue with Google</button>
+  </div>
+
+  <div class="message" id="message" role="status"></div>
+
+  <a href="index.html" class="back">← Back to Home</a>
+
+</div>
+
+<script>
+function showLogin() {
+  document.getElementById("loginForm").hidden = false;
+  document.getElementById("registerForm").hidden = true;
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("registerTab").classList.remove("active");
+  document.getElementById("message").textContent = "";
+}
+
+function showRegister() {
+  document.getElementById("loginForm").hidden = true;
+  document.getElementById("registerForm").hidden = false;
+  document.getElementById("registerTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+  document.getElementById("message").textContent = "";
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+  authDomain: "smart-tech-exam-portal.firebaseapp.com",
+  projectId: "smart-tech-exam-portal",
+  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+  messagingSenderId: "775962726286",
+  appId: "1:775962726286:web:653a9015e0cf843f591edf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const message = document.getElementById("message");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+async function saveStudent(user, name) {
+  await setDoc(doc(db, "students", user.uid), {
+    uid: user.uid,
+    name: name || user.displayName || "",
+    email: user.email,
+    createdAt: serverTimestamp()
+  }, { merge: true });
+}
+
+document.getElementById("registerBtn").addEventListener("click", async () => {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  if (!name || !email || !password) {
+    showMessage("Please fill all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must contain at least 6 characters.");
+    return;
+  }
+
+  try {
+    showMessage("Creating your account...");
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: name });
+    await saveStudent(result.user, name);
+    showMessage("Account created successfully! You can now login.");
+    document.getElementById("loginEmail").value = email;
+    showLogin();
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    showMessage("Logging in...");
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login successful!");
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
+
+async function googleLogin() {
+  try {
+    showMessage("Connecting to Google...");
+    const result = await signInWithPopup(auth, provider);
+    await saveStudent(result.user, result.user.displayName);
+    showMessage("Google login successful!");
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+document.getElementById("googleBtn").addEventListener("click", googleLogin);
+document.getElementById("googleRegisterBtn").addEventListener("click", googleLogin);
+</script>
+
+</body>
+  </html>
+  
