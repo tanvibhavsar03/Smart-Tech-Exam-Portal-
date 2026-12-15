@@ -1,1 +1,259 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COA Exam | Smart Tech Exam Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f0ff;color:#29243a;padding:15px}
+.container{max-width:850px;margin:20px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #0001}
+h1{text-align:center;color:#7050b5;margin-bottom:8px}
+.subtitle{text-align:center;color:#777;margin-bottom:18px}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f2edff;padding:13px;border-radius:10px;margin-bottom:20px}
+#timer{color:#d33;font-weight:bold}
+#question{font-size:19px;font-weight:bold;margin:20px 0}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:9px;cursor:pointer}
+.option:has(input:checked){background:#eee8ff;border-color:#8060c5}
+.option input{margin-right:10px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;padding:11px 17px;border-radius:8px;background:#7955bd;color:white;cursor:pointer;font-weight:bold}
+.secondary{background:#777}
+.review{background:#e5a12b}
+#numbers{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#numbers button{width:40px;height:40px;padding:0;background:#ddd;color:#222}
+#numbers button.active{background:#7955bd;color:white}
+#numbers button.answered{background:#b9e8c5}
+#numbers button.marked{border:3px solid #e5a12b}
+.hidden{display:none}
+.result{text-align:center;padding:20px}
+.result h2{color:#7050b5;margin-bottom:15px}
+.result p{margin:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>COA Examination</h1>
+<p class="subtitle">SMART TECH EXAM PORTAL</p>
+
+<div class="info">
+<span id="studentName">Loading student...</span>
+<span>Questions: 20</span>
+<span>Time: 30 Minutes</span>
+<span id="timer">30:00</span>
+</div>
+
+<div id="examArea">
+<div id="numbers"></div>
+<p id="progress"></p>
+<div id="question"></div>
+<div id="options"></div>
+
+<div class="buttons">
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="review" onclick="markReview()">Mark for Review</button>
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+</div>
+
+<div id="resultArea" class="hidden result"></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+ authDomain: "smart-tech-exam-portal.firebaseapp.com",
+ projectId: "smart-tech-exam-portal",
+ storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+ messagingSenderId: "775962726286",
+ appId: "1:775962726286:web:653a9015e0cf843f591edf",
+ measurementId: "G-QZBDN2CDP6"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let studentName="Student";
+let current=0;
+let answers={};
+let marked={};
+let submitted=false;
+let timeLeft=30*60;
+let timerInterval;
+
+const questions=[
+{q:"What is the full form of CPU?",o:["Central Processing Unit","Computer Processing Utility","Central Program Unit","Control Processing Unit"],a:0},
+{q:"Which part of CPU performs arithmetic operations?",o:["CU","ALU","RAM","ROM"],a:1},
+{q:"What is the full form of ALU?",o:["Arithmetic Logic Unit","Advanced Logic Utility","Automatic Link Unit","Arithmetic Local Unit"],a:0},
+{q:"Which unit controls all operations of the computer?",o:["ALU","Memory Unit","Control Unit","Input Unit"],a:2},
+{q:"Which memory is volatile?",o:["ROM","RAM","Hard Disk","DVD"],a:1},
+{q:"Which memory stores permanent instructions?",o:["RAM","Cache","ROM","Register"],a:2},
+{q:"Which is the fastest memory in a computer?",o:["Hard Disk","RAM","Register","DVD"],a:2},
+{q:"What is the full form of CPU register?",o:["A small high-speed storage location","A type of printer","An output device","A network cable"],a:0},
+{q:"What does fetch-decode-execute describe?",o:["Printing process","CPU instruction cycle","Booting only","File transfer"],a:1},
+{q:"Which bus carries memory addresses?",o:["Data Bus","Control Bus","Address Bus","System Clock"],a:2},
+{q:"Which bus carries actual data?",o:["Address Bus","Data Bus","Control Bus","Power Bus"],a:1},
+{q:"What is the full form of ROM?",o:["Read Only Memory","Random Output Memory","Read Open Memory","Run Only Machine"],a:0},
+{q:"Which number system uses only 0 and 1?",o:["Decimal","Octal","Binary","Hexadecimal"],a:2},
+{q:"How many bits are there in one byte?",o:["4","8","16","32"],a:1},
+{q:"Which component stores data temporarily during processing?",o:["RAM","Printer","Monitor","Keyboard"],a:0},
+{q:"What is cache memory used for?",o:["Long-term file storage","Speeding up CPU access to data","Printing documents","Connecting networks"],a:1},
+{q:"What is the function of an input unit?",o:["Display results","Enter data into a computer","Store permanent data","Control power supply"],a:1},
+{q:"Which architecture uses separate memory for instructions and data?",o:["Von Neumann","Harvard","Sequential","Parallel"],a:1},
+{q:"What is clock speed commonly measured in?",o:["Bytes","Hertz","Pixels","Meters"],a:1},
+{q:"Which of these is an output device?",o:["Keyboard","Mouse","Monitor","Scanner"],a:2}
+];
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.href="auth.html";
+  return;
+ }
+ currentUser=user;
+ try{
+  const snap=await getDoc(doc(db,"students",user.uid));
+  if(snap.exists())studentName=snap.data().name||"Student";
+  document.getElementById("studentName").textContent="Student: "+studentName;
+  createNumbers();
+  showQuestion();
+  startTimer();
+ }catch(error){
+  alert("Unable to load student details: "+error.message);
+ }
+});
+
+function createNumbers(){
+ const box=document.getElementById("numbers");
+ box.innerHTML="";
+ questions.forEach((q,i)=>{
+  const b=document.createElement("button");
+  b.textContent=i+1;
+  b.onclick=()=>{current=i;showQuestion()};
+  box.appendChild(b);
+ });
+}
+
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("progress").textContent="Question "+(current+1)+" of "+questions.length;
+ document.getElementById("question").textContent=q.q;
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=answers[current]===i;
+  radio.onchange=()=>{answers[current]=i;updateNumbers()};
+  label.appendChild(radio);
+  label.append(" "+option);
+  box.appendChild(label);
+ });
+ updateNumbers();
+}
+
+function updateNumbers(){
+ const buttons=document.querySelectorAll("#numbers button");
+ buttons.forEach((b,i)=>{
+  b.className="";
+  if(i===current)b.classList.add("active");
+  if(answers[i]!==undefined)b.classList.add("answered");
+  if(marked[i])b.classList.add("marked");
+ });
+}
+
+window.nextQuestion=()=>{
+ if(current<questions.length-1){current++;showQuestion()}
+};
+
+window.previousQuestion=()=>{
+ if(current>0){current--;showQuestion()}
+};
+
+window.markReview=()=>{
+ marked[current]=!marked[current];
+ updateNumbers();
+};
+
+function startTimer(){
+ timerInterval=setInterval(()=>{
+  timeLeft--;
+  const min=Math.floor(timeLeft/60);
+  const sec=timeLeft%60;
+  document.getElementById("timer").textContent=
+   String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+  if(timeLeft<=0){
+   clearInterval(timerInterval);
+   submitExam(true);
+  }
+ },1000);
+}
+
+window.submitExam=async(timeExpired=false)=>{
+ if(submitted)return;
+ const unanswered=questions.length-Object.keys(answers).length;
+ if(!timeExpired&&!confirm("Are you sure you want to submit the exam?"))return;
+
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)correct++;
+ });
+ const wrong=questions.length-correct-unanswered;
+ const percentage=Math.round((correct/questions.length)*100);
+
+ document.getElementById("examArea").classList.add("hidden");
+ const result=document.getElementById("resultArea");
+ result.classList.remove("hidden");
+
+ result.innerHTML=`
+ <h2>Exam Submitted!</h2>
+ <p><b>Subject:</b> COA</p>
+ <p><b>Total Questions:</b> 20</p>
+ <p><b>Correct:</b> ${correct}</p>
+ <p><b>Wrong:</b> ${wrong}</p>
+ <p><b>Unanswered:</b> ${unanswered}</p>
+ <p><b>Percentage:</b> ${percentage}%</p>
+ <p id="saveStatus">Saving result...</p>
+ <button onclick="location.href='dashboard.html'">Go to Dashboard</button>
+ <button class="secondary" onclick="location.reload()">View Again</button>
+ `;
+
+ try{
+  await addDoc(collection(db,"examResults"),{
+   uid:currentUser.uid,
+   studentName:studentName,
+   email:currentUser.email,
+   subject:"COA",
+   totalQuestions:20,
+   correct:correct,
+   wrong:wrong,
+   unanswered:unanswered,
+   percentage:percentage,
+   submittedAt:serverTimestamp(),
+   timeExpired:timeExpired
+  });
+  document.getElementById("saveStatus").textContent="Result saved successfully!";
+ }catch(error){
+  document.getElementById("saveStatus").textContent="Result could not be saved: "+error.message;
+ }
+};
+</script>
+</body>
+</html>
+
