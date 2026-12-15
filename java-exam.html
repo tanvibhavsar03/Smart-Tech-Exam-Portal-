@@ -4,26 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Java Online Exam | Smart Tech Exam Portal</title>
+<title>Java Exam | Smart Tech Exam Portal</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f5f0ff;color:#333;padding:15px}
-header{background:#8054c7;color:white;padding:17px;border-radius:13px;margin-bottom:18px}
+header{background:#8054c7;color:white;padding:18px;border-radius:13px;margin-bottom:18px}
 header h2{font-size:19px}
 .container{max-width:850px;margin:auto}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
 .timer{background:white;color:#6841a5;padding:12px 17px;border-radius:10px;font-weight:bold}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #e2d9ef}
 .progress{background:#e4daf5;height:9px;border-radius:10px;margin-bottom:20px;overflow:hidden}
 .progress div{height:100%;background:#8054c7;width:0%}
-.card{background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #e2d9ef}
-.question{font-size:18px;font-weight:bold;color:#6841a5;margin-bottom:20px}
+.question{font-size:18px;font-weight:bold;color:#6841a5;margin:15px 0 20px}
 .option{display:block;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:9px;cursor:pointer}
-.option input{margin-right:9px}
 .option:has(input:checked){background:#eee7ff;border-color:#8054c7}
-.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-button{padding:11px 16px;border:0;border-radius:8px;background:#8054c7;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
+.option input{margin-right:9px}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+button{padding:11px 15px;border:0;border-radius:8px;background:#8054c7;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
 .review{background:#ed9b3b}
 .submit{background:#248a61}
 .numbers{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -33,12 +33,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .numbers button.marked{background:#f3c77d}
 #result{display:none;margin-top:20px}
 .result-card{background:white;padding:22px;border-radius:15px}
-.result-card h2{color:#6841a5;margin-bottom:12px}
-.result-card p{margin:9px 0}
-.answer{padding:12px;margin:10px 0;background:#f5f0ff;border-radius:8px}
+.result-card h2{color:#6841a5;margin-bottom:15px}
+.result-card p{margin:10px 0;overflow-wrap:anywhere}
+.answer{padding:13px;margin:10px 0;background:#f5f0ff;border-radius:8px}
 .correct{color:green}
 .wrong{color:#c62828}
-.status{margin-top:12px;color:#b42318}
+.status{margin-top:12px;color:#b42318;overflow-wrap:anywhere}
 @media(max-width:500px){.card{padding:16px}.question{font-size:16px}}
 </style>
 </head>
@@ -55,28 +55,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div id="examArea">
 
 <div class="top">
-  <div><b>Java Programming</b><br><small>20 Questions | 30 Minutes</small></div>
-  <div class="timer">Time Left: <span id="timer">30:00</span></div>
+<div>
+<b>Java Programming</b>
+<br><small>20 Questions | 30 Minutes</small>
+</div>
+<div class="timer">Time Left: <span id="timer">30:00</span></div>
 </div>
 
-<div class="progress"><div id="progressBar"></div></div>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
 
 <div class="card">
-  <p id="questionNumber"></p>
-  <div class="question" id="questionText"></div>
-  <div id="options"></div>
+<p id="questionNumber"></p>
+<div class="question" id="questionText"></div>
+<div id="options"></div>
 
-  <div class="buttons">
-    <button id="previousBtn" onclick="previousQuestion()">Previous</button>
-    <button id="reviewBtn" class="review" onclick="toggleReview()">Mark for Review</button>
-    <button id="nextBtn" onclick="nextQuestion()">Next</button>
-    <button class="submit" onclick="submitExam()">Submit Exam</button>
-  </div>
-
-  <div class="numbers" id="questionNumbers"></div>
-  <p class="status" id="status"></p>
+<div class="buttons">
+<button id="previousBtn" onclick="previousQuestion()">Previous</button>
+<button id="reviewBtn" class="review" onclick="toggleReview()">Mark for Review</button>
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+<button class="submit" onclick="submitExam()">Submit Exam</button>
 </div>
 
+<div class="numbers" id="questionNumbers"></div>
+<p class="status" id="status"></p>
+</div>
 </div>
 
 <div id="result"></div>
@@ -84,40 +88,37 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <script type="module">
 
-import { initializeApp, getApps, getApp }
+import {initializeApp,getApps,getApp}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
-import { getAuth, onAuthStateChanged }
+import {getAuth,onAuthStateChanged}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  addDoc,
-  collection,
-  serverTimestamp
+getFirestore,addDoc,collection,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
-  authDomain: "smart-tech-exam-portal.firebaseapp.com",
-  projectId: "smart-tech-exam-portal",
-  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
-  messagingSenderId: "775962726286",
-  appId: "1:775962726286:web:653a9015e0cf843f591edf",
-  measurementId: "G-QZBDN2CDP6"
+const firebaseConfig={
+apiKey:"AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+authDomain:"smart-tech-exam-portal.firebaseapp.com",
+projectId:"smart-tech-exam-portal",
+storageBucket:"smart-tech-exam-portal.firebasestorage.app",
+messagingSenderId:"775962726286",
+appId:"1:775962726286:web:653a9015e0cf843f591edf",
+measurementId:"G-QZBDN2CDP6"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=getApps().length?getApp():initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const questions = [
+const questions=[
 {q:"Who developed Java?",o:["James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum"],a:0},
 {q:"Which company originally developed Java?",o:["Microsoft","Sun Microsystems","Google","IBM"],a:1},
 {q:"Which keyword is used to create a class?",o:["class","Class","new","define"],a:0},
 {q:"Which method is the entry point of a Java program?",o:["start()","run()","main()","init()"],a:2},
 {q:"Which data type stores true or false?",o:["int","char","boolean","float"],a:2},
-{q:"Which symbol ends a Java statement?",o:[".",":","; ",","],a:2},
+{q:"Which symbol ends a Java statement?",o:[".",":",";",","],a:2},
 {q:"Which keyword creates an object?",o:["class","new","this","void"],a:1},
 {q:"Which loop executes at least once?",o:["for","while","do-while","foreach"],a:2},
 {q:"Which keyword is used for inheritance between classes?",o:["extends","implements","inherits","super"],a:0},
@@ -135,165 +136,201 @@ const questions = [
 ];
 
 let current=0;
-let answers=Array(questions.length).fill(null);
-let marked=Array(questions.length).fill(false);
+let answers=Array(20).fill(null);
+let marked=Array(20).fill(false);
 let currentUser=null;
 let seconds=1800;
 let timerInterval=null;
 let submitted=false;
 
 function showQuestion(){
- const q=questions[current];
- document.getElementById("questionNumber").textContent=
- "Question "+(current+1)+" of "+questions.length;
- document.getElementById("questionText").textContent=q.q;
 
- document.getElementById("options").innerHTML=q.o.map((option,i)=>`
- <label class="option">
- <input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}>
- ${String.fromCharCode(65+i)}. ${option}
- </label>`).join("");
+const q=questions[current];
 
- document.querySelectorAll('input[name="answer"]').forEach(input=>{
-  input.addEventListener("change",()=>{
-   answers[current]=Number(input.value);
-   updateNumbers();
-  });
- });
+document.getElementById("questionNumber").textContent=
+"Question "+(current+1)+" of 20";
 
- document.getElementById("previousBtn").disabled=current===0;
- document.getElementById("nextBtn").disabled=current===questions.length-1;
- document.getElementById("reviewBtn").textContent=
- marked[current]?"Remove Review":"Mark for Review";
+document.getElementById("questionText").textContent=q.q;
 
- document.getElementById("progressBar").style.width=
- ((current+1)/questions.length*100)+"%";
+document.getElementById("options").innerHTML=q.o.map((option,i)=>`
+<label class="option">
+<input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}>
+${String.fromCharCode(65+i)}. ${option}
+</label>
+`).join("");
 
- updateNumbers();
+document.querySelectorAll('input[name="answer"]').forEach(input=>{
+input.addEventListener("change",()=>{
+answers[current]=Number(input.value);
+updateNumbers();
+});
+});
+
+document.getElementById("previousBtn").disabled=current===0;
+document.getElementById("nextBtn").disabled=current===19;
+
+document.getElementById("reviewBtn").textContent=
+marked[current]?"Remove Review":"Mark for Review";
+
+document.getElementById("progressBar").style.width=
+((current+1)/20*100)+"%";
+
+updateNumbers();
 }
 
 function updateNumbers(){
- document.getElementById("questionNumbers").innerHTML=
- questions.map((q,i)=>`
- <button class="${i===current?"current":""} ${answers[i]!==null?"answered":""} ${marked[i]?"marked":""}"
- onclick="goToQuestion(${i})">${i+1}</button>`).join("");
+
+document.getElementById("questionNumbers").innerHTML=
+questions.map((q,i)=>`
+<button class="${i===current?"current":""} ${answers[i]!==null?"answered":""} ${marked[i]?"marked":""}"
+onclick="goToQuestion(${i})">${i+1}</button>
+`).join("");
+
 }
 
 window.goToQuestion=function(i){
- current=i;
- showQuestion();
+current=i;
+showQuestion();
 };
 
 window.nextQuestion=function(){
- if(current<questions.length-1){current++;showQuestion();}
+if(current<19){
+current++;
+showQuestion();
+}
 };
 
 window.previousQuestion=function(){
- if(current>0){current--;showQuestion();}
+if(current>0){
+current--;
+showQuestion();
+}
 };
 
 window.toggleReview=function(){
- marked[current]=!marked[current];
- showQuestion();
+marked[current]=!marked[current];
+showQuestion();
 };
 
 function updateTimer(){
- const min=Math.floor(seconds/60);
- const sec=seconds%60;
- document.getElementById("timer").textContent=
- String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
 
- if(seconds<=0){
-  clearInterval(timerInterval);
-  submitExam(true);
-  return;
- }
- seconds--;
+const min=Math.floor(seconds/60);
+const sec=seconds%60;
+
+document.getElementById("timer").textContent=
+String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+
+if(seconds<=0){
+clearInterval(timerInterval);
+submitExam(true);
+return;
+}
+
+seconds--;
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
 }
 
 window.submitExam=async function(timeExpired=false){
- if(submitted)return;
 
- if(!timeExpired && !confirm("Are you sure you want to submit your exam?"))return;
+if(submitted)return;
 
- submitted=true;
- clearInterval(timerInterval);
-
- let correct=0,wrong=0,unanswered=0;
-
- questions.forEach((q,i)=>{
-  if(answers[i]===null)unanswered++;
-  else if(answers[i]===q.a)correct++;
-  else wrong++;
- });
-
- const percentage=Math.round(correct/questions.length*100);
-
- document.getElementById("examArea").style.display="none";
-
- const result=document.getElementById("result");
- result.style.display="block";
-
- result.innerHTML=`
- <div class="result-card">
- <h2>Exam Completed!</h2>
- <p><b>Student:</b> ${escapeHTML(currentUser?.displayName||"Student")}</p>
- <p><b>Correct Answers:</b> ${correct}</p>
- <p><b>Wrong Answers:</b> ${wrong}</p>
- <p><b>Unanswered:</b> ${unanswered}</p>
- <p><b>Total Questions:</b> 20</p>
- <p><b>Percentage:</b> ${percentage}%</p>
- <p><b>Time Expired:</b> ${timeExpired?"Yes":"No"}</p>
- <h3 style="margin-top:20px;color:#6841a5">Answer Review</h3>
- ${questions.map((q,i)=>`
- <div class="answer">
- <b>Q${i+1}. ${escapeHTML(q.q)}</b>
- <p>Your Answer: ${answers[i]===null?"Not Answered":escapeHTML(q.o[answers[i]])}</p>
- <p class="correct">Correct Answer: ${escapeHTML(q.o[q.a])}</p>
- <p class="${answers[i]===q.a?"correct":"wrong"}">
- ${answers[i]===q.a?"Correct":"Incorrect"}
- </p>
- </div>`).join("")}
- <button onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
- </div>`;
-
- try{
-  await addDoc(collection(db,"examResults"),{
-   uid:currentUser.uid,
-   studentName:currentUser.displayName||"Student",
-   email:currentUser.email,
-   subject:"Java",
-   totalQuestions:20,
-   correct:correct,
-   wrong:wrong,
-   unanswered:unanswered,
-   percentage:percentage,
-   submittedAt:serverTimestamp(),
-   timeExpired:timeExpired
-  });
- }catch(error){
-  const errorText=document.createElement("p");
-  errorText.className="status";
-  errorText.textContent="Result could not be saved: "+error.message;
-  result.querySelector(".result-card").appendChild(errorText);
- }
-};
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[char]);
+if(!timeExpired && !confirm("Are you sure you want to submit your exam?")){
+return;
 }
 
+submitted=true;
+clearInterval(timerInterval);
+
+let correct=0,wrong=0,unanswered=0;
+
+questions.forEach((q,i)=>{
+if(answers[i]===null)unanswered++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+
+const percentage=Math.round(correct/20*100);
+
+document.getElementById("examArea").style.display="none";
+
+const result=document.getElementById("result");
+result.style.display="block";
+
+result.innerHTML=`
+<div class="result-card">
+<h2>Exam Completed!</h2>
+<p><b>Student:</b> ${escapeHTML(currentUser.displayName||"Student")}</p>
+<p><b>Correct Answers:</b> ${correct}</p>
+<p><b>Wrong Answers:</b> ${wrong}</p>
+<p><b>Unanswered:</b> ${unanswered}</p>
+<p><b>Total Questions:</b> 20</p>
+<p><b>Percentage:</b> ${percentage}%</p>
+<p><b>Time Expired:</b> ${timeExpired?"Yes":"No"}</p>
+
+<h3 style="margin:20px 0;color:#6841a5">Answer Review</h3>
+
+${questions.map((q,i)=>`
+<div class="answer">
+<b>Q${i+1}. ${escapeHTML(q.q)}</b>
+<p>Your Answer: ${answers[i]===null?"Not Answered":escapeHTML(q.o[answers[i]])}</p>
+<p class="correct">Correct Answer: ${escapeHTML(q.o[q.a])}</p>
+<p class="${answers[i]===q.a?"correct":"wrong"}">
+${answers[i]===q.a?"Correct":"Incorrect"}
+</p>
+</div>
+`).join("")}
+
+<button onclick="location.href='dashboard.html'">Back to Dashboard</button>
+</div>
+`;
+
+try{
+
+await addDoc(collection(db,"examResults"),{
+uid:currentUser.uid,
+studentName:currentUser.displayName||"Student",
+email:currentUser.email,
+subject:"Java",
+totalQuestions:20,
+correct:correct,
+wrong:wrong,
+unanswered:unanswered,
+percentage:percentage,
+submittedAt:serverTimestamp(),
+timeExpired:timeExpired
+});
+
+}catch(error){
+
+const errorText=document.createElement("p");
+errorText.className="status";
+errorText.textContent="Result could not be saved: "+error.message;
+result.querySelector(".result-card").appendChild(errorText);
+
+}
+
+};
+
 onAuthStateChanged(auth,user=>{
- if(user){
-  currentUser=user;
-  showQuestion();
-  updateTimer();
-  timerInterval=setInterval(updateTimer,1000);
- }else{
-  window.location.replace("auth.html");
- }
+
+if(user){
+currentUser=user;
+showQuestion();
+updateTimer();
+timerInterval=setInterval(updateTimer,1000);
+}else{
+location.replace("auth.html");
+}
+
 });
 
 </script>
