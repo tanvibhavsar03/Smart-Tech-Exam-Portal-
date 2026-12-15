@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Smart Tech Exam Portal</title>
+<title>Smart Tech Exam Portal | Login</title>
 
 <style>
 * {
@@ -92,10 +92,10 @@ input:focus {
   border-color: #7654c8;
 }
 
-.main-btn, .google-btn {
+.main-btn,
+.google-btn {
   width: 100%;
   padding: 13px;
-  border: none;
   border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
@@ -104,6 +104,7 @@ input:focus {
 }
 
 .main-btn {
+  border: none;
   background: #7654c8;
   color: white;
 }
@@ -136,7 +137,6 @@ button:disabled {
   color: #888;
   margin-top: 22px;
 }
-
 </style>
 </head>
 
@@ -150,13 +150,8 @@ button:disabled {
 </header>
 
 <div class="tabs">
-  <button id="loginTab" class="active" type="button">
-    Login
-  </button>
-
-  <button id="registerTab" type="button">
-    Register
-  </button>
+  <button id="loginTab" class="active" type="button">Login</button>
+  <button id="registerTab" type="button">Register</button>
 </div>
 
 <form id="authForm">
@@ -185,7 +180,6 @@ button:disabled {
     type="password"
     id="password"
     placeholder="Enter password"
-    autocomplete="current-password"
     minlength="6"
     required
   >
@@ -238,10 +232,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 
-// FIREBASE CONFIG
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
+  apiKey: "PASTE_COPIED_BROWSER_KEY_HERE",
   authDomain: "smart-tech-exam-portal.firebaseapp.com",
   projectId: "smart-tech-exam-portal",
   storageBucket: "smart-tech-exam-portal.firebasestorage.app",
@@ -279,7 +273,7 @@ let mode = "login";
 let busy = false;
 
 
-// MESSAGE
+// SHOW MESSAGE
 
 function showMessage(text, success = false) {
   message.textContent = text;
@@ -287,31 +281,24 @@ function showMessage(text, success = false) {
 }
 
 
-// SWITCH TABS
+// SWITCH MODE
 
 function setMode(newMode) {
-
   mode = newMode;
 
   loginTab.classList.toggle("active", mode === "login");
   registerTab.classList.toggle("active", mode === "register");
 
   nameField.classList.toggle("hidden", mode === "login");
-
   nameInput.required = mode === "register";
-
-  passwordInput.autocomplete =
-    mode === "login" ? "current-password" : "new-password";
 
   submitBtn.textContent =
     mode === "login" ? "Login" : "Create Account";
 
   showMessage("");
-
 }
 
 loginTab.addEventListener("click", () => setMode("login"));
-
 registerTab.addEventListener("click", () => setMode("register"));
 
 
@@ -322,7 +309,7 @@ async function saveStudent(user, enteredName = "") {
   const studentName =
     enteredName ||
     user.displayName ||
-    user.email.split("@")[0];
+    (user.email ? user.email.split("@")[0] : "Student");
 
   await setDoc(
     doc(db, "students", user.uid),
@@ -334,14 +321,12 @@ async function saveStudent(user, enteredName = "") {
     },
     { merge: true }
   );
-
 }
 
 
 // BUTTON STATE
 
 function setBusy(value) {
-
   busy = value;
 
   submitBtn.disabled = value;
@@ -352,11 +337,10 @@ function setBusy(value) {
     : mode === "login"
       ? "Login"
       : "Create Account";
-
 }
 
 
-// AUTH FORM
+// EMAIL LOGIN AND REGISTER
 
 authForm.addEventListener("submit", async (event) => {
 
@@ -396,28 +380,23 @@ authForm.addEventListener("submit", async (event) => {
 
     } else {
 
-      const result = await signInWithEmailAndPassword(
+      await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
       location.replace("dashboard.html");
-
     }
 
-  }
+  } catch (error) {
 
-  catch (error) {
-
-    console.error(error);
+    console.error("Authentication error:", error);
 
     showMessage(error.code + ": " + error.message);
 
     setBusy(false);
-
   }
-
 });
 
 
@@ -438,22 +417,18 @@ googleBtn.addEventListener("click", async () => {
 
     location.replace("dashboard.html");
 
-  }
+  } catch (error) {
 
-  catch (error) {
-
-    console.error(error);
+    console.error("Google login error:", error);
 
     showMessage(error.code + ": " + error.message);
 
     setBusy(false);
-
   }
-
 });
 
 
-// PERSISTENCE
+// AUTH PERSISTENCE
 
 async function startAuth() {
 
@@ -469,16 +444,12 @@ async function startAuth() {
 
     });
 
-  }
+  } catch (error) {
 
-  catch (error) {
-
-    console.error(error);
+    console.error("Firebase initialization error:", error);
 
     showMessage(error.code + ": " + error.message);
-
   }
-
 }
 
 startAuth();
