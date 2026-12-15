@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tech Exam Portal | Tanvi Bhavsar</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+  --primary: #8061b5;
+  --deep: #60418f;
+  --light: #f3edff;
+  --white: #ffffff;
+  --text: #302742;
+  --muted: #756b83;
+  --card: #ffffff;
+  --bg: #faf8ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body.dark {
+  --bg: #171321;
+  --text: #f5efff;
+  --card: #261e35;
+  --white: #261e35;
+  --light: #342747;
+  --muted: #c3b7d4;
+}
+
+header {
+  background: var(--card);
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #30204412;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.primary-btn:hover {
+  background: var(--deep);
+}
+
+.outline-btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+}
+
+.hero {
+  padding: 75px 7%;
+  text-align: center;
+  background: linear-gradient(135deg,#eee4ff,#faf7ff,#e5d8fa);
+  color: #302044;
+}
+
+.hero .tag {
+  display: inline-block;
+  background: white;
+  color: var(--deep);
+  border-radius: 30px;
+  padding: 7px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,6vw,55px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #665a76;
+}
+
+.hero-actions {
+  margin-top: 27px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: 38px auto 0;
+}
+
+.stat {
+  background: #ffffffc9;
+  padding: 17px;
+  border-radius: 13px;
+}
+
+.stat h2 {
+  color: var(--deep);
+  font-size: 25px;
+}
+
+.stat p {
+  font-size: 12px;
+}
+
+section {
+  padding: 65px 7%;
+  scroll-margin-top: 80px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 29px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.subject-tools {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.subject-tools input {
+  width: 100%;
+  padding: 14px 17px;
+  border: 1px solid #ded2f0;
+  border-radius: 11px;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+}
+
+.subject-card {
+  background: var(--card);
+  border: 1px solid #e9e1f5;
+  border-radius: 15px;
+  padding: 22px 15px;
+  text-align: center;
+  transition: .25s;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px #8061b522;
+}
+
+.subject-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: var(--light);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin: 0 auto 14px;
+}
+
+.subject-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.subject-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.subject-card button {
+  width: 100%;
+  font-size: 12px;
+}
+
+.features {
+  background: var(--light);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.feature-card {
+  background: var(--card);
+  padding: 23px;
+  border-radius: 14px;
+}
+
+.feature-card .emoji {
+  font-size: 28px;
+}
+
+.feature-card h3 {
+  margin: 10px 0 5px;
+  font-size: 17px;
+}
+
+.feature-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-box {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 5px 22px #8061b510;
+}
+
+.about-box p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.instructions {
+  background: var(--light);
+}
+
+.instruction-list {
+  max-width: 750px;
+  margin: auto;
+  background: var(--card);
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.instruction-list li {
+  margin: 12px 0 12px 23px;
+  color: var(--muted);
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #302044;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 13px;
+}
+
+footer p {
+  margin: 5px;
+  color: #ded2ee;
+}
+
+#menuBtn {
+  display: none;
+}
+
+@media(max-width:850px) {
+  .subject-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  nav {
+    gap: 10px;
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 13px 5%;
+  }
+  #menuBtn {
+    display: block;
+    background: var(--light);
+    color: var(--primary);
+    font-size: 19px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--card);
+    flex-direction: column;
+    box-shadow: 0 8px 15px #00000012;
+  }
+  nav.show {
+    display: flex;
+  }
+  .hero {
+    padding: 55px 5%;
+  }
+  .stats {
+    gap: 8px;
+  }
+  .stat {
+    padding: 12px 5px;
+  }
+  .stat h2 {
+    font-size: 20px;
+  }
+  section {
+    padding: 48px 5%;
+  }
+  .feature-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+  .feature-card {
+    padding: 16px;
+  }
+  .about-box {
+    padding: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    ✦ SMART TECH
+    <span>EXAM PORTAL</span>
+  </div>
+
+  <button id="menuBtn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navbar">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#subjects" onclick="closeMenu()">Subjects</a>
+    <a href="#features" onclick="closeMenu()">Features</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <button class="outline-btn" onclick="toggleTheme()">☾ Theme</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO SMART TECH EXAM PORTAL</div>
+
+  <h1>Learn Better.<br><span>Perform Smarter.</span></h1>
+
+  <p>
+    Your smart destination for computer science practice,
+    online MCQ examinations and academic improvement.
+    Learn, practise and test your knowledge with confidence.
+  </p>
+
+  <div class="hero-actions">
+    <button class="primary-btn" onclick="goToSubjects()">
+      Start Exam →
+    </button>
+    <button class="outline-btn" onclick="goToSubjects()">
+      Explore Subjects
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h2>08</h2>
+      <p>Core Subjects</p>
+    </div>
+    <div class="stat">
+      <h2>20</h2>
+      <p>Questions per Test</p>
+    </div>
+    <div class="stat">
+      <h2>30 Min</h2>
+      <p>Exam Duration</p>
+    </div>
+  </div>
+</section>
+
+<section id="subjects">
+  <div class="section-heading">
+    <h2>Explore Our Subjects</h2>
+    <p>Choose a subject and prepare for your next examination.</p>
+  </div>
+
+  <div class="subject-tools">
+    <input type="search" id="searchInput"
+    placeholder="🔍 Search your subject..."
+    oninput="searchSubjects()">
+  </div>
+
+  <div class="subject-grid" id="subjectGrid">
+
+    <div class="subject-card">
+      <div class="subject-icon">☕</div>
+      <h3>Java</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('Java')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🐍</div>
+      <h3>Python</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('Python')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🗄️</div>
+      <h3>DBMS</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('DBMS')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">⚙️</div>
+      <h3>C++</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('C++')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">💻</div>
+      <h3>Operating System</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('Operating System')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🌐</div>
+      <h3>Computer Network</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('Computer Network')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🧩</div>
+      <h3>DSA</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('DSA')">Explore →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🖥️</div>
+      <h3>COA</h3>
+      <p>20 MCQs • 30 Minutes</p>
+      <button class="primary-btn" onclick="selectSubject('COA')">Explore →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-heading">
+    <h2>Why Smart Tech?</h2>
+    <p>Everything you need for smarter exam preparation.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="emoji">📝</div>
+      <h3>Online MCQ Tests</h3>
+      <p>Practise computer science questions in an exam-style environment.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="emoji">⏱️</div>
+      <h3>Timed Examinations</h3>
+      <p>Prepare with a structured examination duration.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="emoji">📊</div>
+      <h3>Performance Analysis</h3>
+      <p>Understand your performance through examination results.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="emoji">📚</div>
+      <h3>Practice Mode</h3>
+      <p>Improve your subject knowledge through regular practice.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="emoji">🏆</div>
+      <h3>Leaderboard</h3>
+      <p>View student performance and achievements.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="emoji">🔐</div>
+      <h3>Student Dashboard</h3>
+      <p>A dedicated space for student activities and progress.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-heading">
+    <h2>About Us</h2>
+    <p>Making computer science learning smarter.</p>
+  </div>
+
+  <div class="about-box">
+    <h2>About Smart Tech Exam Portal</h2>
+    <p>
+      Smart Tech Exam Portal is a learning and examination
+      platform designed for BSc IT, BTech and other computer
+      science students.
+    </p>
+    <p>
+      Our goal is to help students practise MCQs, improve
+      technical knowledge and prepare confidently for
+      academic examinations.
+    </p>
+    <p><strong>Created & Developed by Tanvi Bhavsar</strong></p>
+  </div>
+</section>
+
+<section class="instructions">
+  <div class="section-heading">
+    <h2>Examination Instructions</h2>
+    <p>Read the instructions before starting your test.</p>
+  </div>
+
+  <div class="instruction-list">
+    <ol>
+      <li>Each examination contains 20 questions.</li>
+      <li>The examination duration is 30 minutes.</li>
+      <li>Each question has four answer options.</li>
+      <li>Select one correct answer for each question.</li>
+      <li>Review your answers before submitting.</li>
+      <li>Submit your examination before the timer ends.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-heading">
+    <h2>Contact Us</h2>
+    <p>We value your feedback and suggestions.</p>
+  </div>
+
+  <div class="contact-box">
+    <p>
+      Have questions or suggestions about Smart Tech Exam Portal?
+      We would love to hear from you.
+    </p>
+    <p><strong>Founder & Developer: Tanvi Bhavsar</strong></p>
+    <button class="primary-btn"
+    onclick="alert('Contact form will be available in the next development phase.')">
+      Contact Support
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>✦ SMART TECH EXAM PORTAL</h3>
+  <p>Learn • Practice • Test • Improve</p>
+  <p>Created by Tanvi Bhavsar</p>
+  <p>© 2026 Smart Tech Exam Portal. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("navbar").classList.remove("show");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+function goToSubjects() {
+  document.getElementById("subjects").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function searchSubjects() {
+  const input = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const cards = document.querySelectorAll(".subject-card");
+
+  cards.forEach(card => {
+    const name = card.querySelector("h3").textContent.toLowerCase();
+    card.style.display = name.includes(input) ? "" : "none";
+  });
+}
+
+function selectSubject(subject) {
+  alert(subject + " selected! Student login and examination system will be connected in the next development phase.");
+}
+</script>
+
+</body>
+</html>
