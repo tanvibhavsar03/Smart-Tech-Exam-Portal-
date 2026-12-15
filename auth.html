@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Tech Exam Portal | Login</title>
+<title>Login | Smart Tech Exam Portal</title>
 
 <style>
 * {
@@ -19,123 +19,116 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f0ff;
-  padding: 18px;
-  color: #30264a;
+  padding: 20px;
+  background: linear-gradient(135deg, #eee7ff, #d8c8ff);
 }
 
 .container {
   width: 100%;
-  max-width: 420px;
+  max-width: 410px;
   background: white;
-  padding: 28px;
-  border-radius: 18px;
-  box-shadow: 0 5px 25px #00000012;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(70, 40, 120, .15);
 }
 
-header {
+h1 {
   text-align: center;
-  margin-bottom: 25px;
-}
-
-header h2 {
-  color: #7654c8;
+  color: #6841a5;
+  font-size: 25px;
   margin-bottom: 8px;
 }
 
-header p {
+.subtitle {
+  text-align: center;
   color: #777;
-  font-size: 14px;
+  font-size: 13px;
+  margin-bottom: 25px;
 }
 
 .tabs {
   display: flex;
-  background: #f0eaff;
-  padding: 5px;
-  border-radius: 10px;
+  gap: 10px;
   margin-bottom: 22px;
 }
 
 .tabs button {
-  width: 50%;
-  padding: 12px;
+  flex: 1;
+  padding: 11px;
   border: none;
-  background: transparent;
-  border-radius: 8px;
+  border-radius: 9px;
+  background: #eee8f8;
+  color: #6841a5;
   font-weight: bold;
   cursor: pointer;
-  color: #654a9f;
 }
 
 .tabs button.active {
-  background: #7654c8;
+  background: #8054c7;
   color: white;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 13px 0 7px;
-  font-size: 14px;
 }
 
 input {
   width: 100%;
   padding: 13px;
+  margin-bottom: 14px;
   border: 1px solid #ddd;
   border-radius: 9px;
   outline: none;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 input:focus {
-  border-color: #7654c8;
+  border-color: #8054c7;
 }
 
-.main-btn,
-.google-btn {
+.main-btn, .google-btn {
   width: 100%;
   padding: 13px;
+  border: none;
   border-radius: 9px;
   font-weight: bold;
-  cursor: pointer;
-  margin-top: 18px;
   font-size: 15px;
+  cursor: pointer;
+  margin-top: 5px;
 }
 
 .main-btn {
-  border: none;
-  background: #7654c8;
+  background: #8054c7;
   color: white;
 }
 
 .google-btn {
   background: white;
   border: 1px solid #ddd;
-  color: #333;
+  color: #444;
+  margin-top: 12px;
 }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-#message {
-  margin-top: 15px;
+.divider {
   text-align: center;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+  color: #999;
+  margin: 18px 0;
+  font-size: 13px;
 }
 
-.hidden {
-  display: none;
+.message {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+  color: #6841a5;
+  overflow-wrap: anywhere;
 }
 
 .footer {
   text-align: center;
+  margin-top: 24px;
   font-size: 12px;
   color: #888;
-  margin-top: 22px;
+}
+
+.hidden {
+  display: none;
 }
 </style>
 </head>
@@ -144,73 +137,58 @@ button:disabled {
 
 <div class="container">
 
-<header>
-  <h2>SMART TECH EXAM PORTAL</h2>
-  <p>Learn • Practice • Test • Improve</p>
-</header>
+  <h1>SMART TECH</h1>
+  <p class="subtitle">EXAM PORTAL</p>
 
-<div class="tabs">
-  <button id="loginTab" class="active" type="button">Login</button>
-  <button id="registerTab" type="button">Register</button>
-</div>
-
-<form id="authForm">
-
-  <div id="nameField" class="hidden">
-    <label for="name">Full Name</label>
-    <input
-      type="text"
-      id="name"
-      placeholder="Enter your full name"
-      autocomplete="name"
-    >
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="registerTab" type="button">Register</button>
   </div>
 
-  <label for="email">Email Address</label>
-  <input
-    type="email"
-    id="email"
-    placeholder="Enter your email"
-    autocomplete="email"
-    required
-  >
+  <form id="loginForm">
+    <input id="loginEmail" type="email"
+      placeholder="Email Address" required>
 
-  <label for="password">Password</label>
-  <input
-    type="password"
-    id="password"
-    placeholder="Enter password"
-    minlength="6"
-    required
-  >
+    <input id="loginPassword" type="password"
+      placeholder="Password" required>
 
-  <button class="main-btn" id="submitBtn" type="submit">
-    Login
+    <button class="main-btn" type="submit">Login</button>
+  </form>
+
+  <form id="registerForm" class="hidden">
+    <input id="registerName" type="text"
+      placeholder="Full Name" required>
+
+    <input id="registerEmail" type="email"
+      placeholder="Email Address" required>
+
+    <input id="registerPassword" type="password"
+      placeholder="Create Password (min 6 characters)"
+      minlength="6" required>
+
+    <button class="main-btn" type="submit">Create Account</button>
+  </form>
+
+  <div class="divider">OR</div>
+
+  <button class="google-btn" id="googleBtn" type="button">
+    Continue with Google
   </button>
 
-</form>
+  <p id="message" class="message"></p>
 
-<button class="google-btn" id="googleBtn" type="button">
-  Continue with Google
-</button>
-
-<p id="message"></p>
-
-<div class="footer">
-  Created by Tanvi Bhavsar
-  <br><br>
-  Smart Tech Exam Portal © 2026
-</div>
+  <div class="footer">
+    Learn • Practice • Test • Improve
+    <br><br>
+    Created by Tanvi Bhavsar
+  </div>
 
 </div>
 
 <script type="module">
 
-import {
-  initializeApp,
-  getApps,
-  getApp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp, getApps, getApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
@@ -220,8 +198,7 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
-  updateProfile,
-  onAuthStateChanged
+  updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
@@ -231,11 +208,8 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-
-// FIREBASE CONFIGURATION
-
 const firebaseConfig = {
-  apiKey: "PASTE_COPIED_BROWSER_KEY_HERE",
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
   authDomain: "smart-tech-exam-portal.firebaseapp.com",
   projectId: "smart-tech-exam-portal",
   storageBucket: "smart-tech-exam-portal.firebasestorage.app",
@@ -244,215 +218,111 @@ const firebaseConfig = {
   measurementId: "G-QZBDN2CDP6"
 };
 
-
-// INITIALIZE FIREBASE
-
-const app = getApps().length
-  ? getApp()
-  : initializeApp(firebaseConfig);
-
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
 
-
-// ELEMENTS
-
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
-const nameField = document.getElementById("nameField");
-const nameInput = document.getElementById("name");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const submitBtn = document.getElementById("submitBtn");
 const googleBtn = document.getElementById("googleBtn");
 const message = document.getElementById("message");
-const authForm = document.getElementById("authForm");
 
-let mode = "login";
-let busy = false;
-
-
-// SHOW MESSAGE
-
-function showMessage(text, success = false) {
+function showMessage(text, isError = false) {
   message.textContent = text;
-  message.style.color = success ? "#18864b" : "#c62828";
+  message.style.color = isError ? "#d32f2f" : "#6841a5";
 }
 
-
-// SWITCH MODE
-
-function setMode(newMode) {
-  mode = newMode;
-
-  loginTab.classList.toggle("active", mode === "login");
-  registerTab.classList.toggle("active", mode === "register");
-
-  nameField.classList.toggle("hidden", mode === "login");
-  nameInput.required = mode === "register";
-
-  submitBtn.textContent =
-    mode === "login" ? "Login" : "Create Account";
-
+loginTab.addEventListener("click", () => {
+  loginForm.classList.remove("hidden");
+  registerForm.classList.add("hidden");
+  loginTab.classList.add("active");
+  registerTab.classList.remove("active");
   showMessage("");
-}
-
-loginTab.addEventListener("click", () => setMode("login"));
-registerTab.addEventListener("click", () => setMode("register"));
-
-
-// SAVE STUDENT PROFILE
-
-async function saveStudent(user, enteredName = "") {
-
-  const studentName =
-    enteredName ||
-    user.displayName ||
-    (user.email ? user.email.split("@")[0] : "Student");
-
-  await setDoc(
-    doc(db, "students", user.uid),
-    {
-      uid: user.uid,
-      name: studentName,
-      email: user.email,
-      createdAt: serverTimestamp()
-    },
-    { merge: true }
-  );
-}
-
-
-// BUTTON STATE
-
-function setBusy(value) {
-  busy = value;
-
-  submitBtn.disabled = value;
-  googleBtn.disabled = value;
-
-  submitBtn.textContent = value
-    ? "Please wait..."
-    : mode === "login"
-      ? "Login"
-      : "Create Account";
-}
-
-
-// EMAIL LOGIN AND REGISTER
-
-authForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  if (busy) return;
-
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-  const enteredName = nameInput.value.trim();
-
-  if (mode === "register" && !enteredName) {
-    showMessage("Please enter your full name.");
-    return;
-  }
-
-  setBusy(true);
-  showMessage("Please wait...");
-
-  try {
-
-    if (mode === "register") {
-
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      await updateProfile(result.user, {
-        displayName: enteredName
-      });
-
-      await saveStudent(result.user, enteredName);
-
-      location.replace("dashboard.html");
-
-    } else {
-
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      location.replace("dashboard.html");
-    }
-
-  } catch (error) {
-
-    console.error("Authentication error:", error);
-
-    showMessage(error.code + ": " + error.message);
-
-    setBusy(false);
-  }
 });
 
-
-// GOOGLE LOGIN
-
-googleBtn.addEventListener("click", async () => {
-
-  if (busy) return;
-
-  setBusy(true);
-  showMessage("Connecting to Google...");
-
-  try {
-
-    const result = await signInWithPopup(auth, provider);
-
-    await saveStudent(result.user);
-
-    location.replace("dashboard.html");
-
-  } catch (error) {
-
-    console.error("Google login error:", error);
-
-    showMessage(error.code + ": " + error.message);
-
-    setBusy(false);
-  }
+registerTab.addEventListener("click", () => {
+  registerForm.classList.remove("hidden");
+  loginForm.classList.add("hidden");
+  registerTab.classList.add("active");
+  loginTab.classList.remove("active");
+  showMessage("");
 });
 
+async function saveStudent(user, name) {
+  await setDoc(doc(db, "students", user.uid), {
+    uid: user.uid,
+    name: name || user.displayName || "Student",
+    email: user.email,
+    createdAt: serverTimestamp()
+  }, { merge: true });
+}
 
-// AUTH PERSISTENCE
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-async function startAuth() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
   try {
-
+    showMessage("Logging in...");
     await setPersistence(auth, browserLocalPersistence);
 
-    onAuthStateChanged(auth, (user) => {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
 
-      if (user) {
-        location.replace("dashboard.html");
-      }
-
-    });
+    await saveStudent(result.user, result.user.displayName);
+    window.location.replace("dashboard.html");
 
   } catch (error) {
-
-    console.error("Firebase initialization error:", error);
-
-    showMessage(error.code + ": " + error.message);
+    showMessage(error.message, true);
   }
-}
+});
 
-startAuth();
+registerForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  try {
+    showMessage("Creating account...");
+    await setPersistence(auth, browserLocalPersistence);
+
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    await saveStudent(result.user, name);
+    window.location.replace("dashboard.html");
+
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+googleBtn.addEventListener("click", async () => {
+  try {
+    showMessage("Connecting to Google...");
+    await setPersistence(auth, browserLocalPersistence);
+
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+
+    await saveStudent(result.user, result.user.displayName);
+    window.location.replace("dashboard.html");
+
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
 
 </script>
 
