@@ -1,1 +1,226 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operating System Online Examination</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#f4f0ff;color:#29233d;padding:15px}
+.container{max-width:850px;margin:auto}
+header,.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #ddd}
+h1{color:#7652bd;font-size:23px}
+h2{font-size:19px;margin:15px 0}
+.info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{background:#eee8ff;padding:9px 12px;border-radius:20px}
+#timer{background:#ffe6e6;color:#c62828;font-weight:bold}
+.progress{height:8px;background:#eee;margin:15px 0;border-radius:10px}
+#progressBar{height:8px;background:#8060c5;width:0;border-radius:10px}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:10px}
+.option:has(input:checked){background:#eee8ff;border-color:#8060c5}
+.option input{margin-right:9px}
+button{padding:12px 16px;border:0;border-radius:9px;background:#8060c5;color:white;font-weight:bold;margin:5px}
+.secondary{background:#eee8ff;color:#6543a6}
+.danger{background:#d9534f}
+#numbers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#numbers button{width:40px;height:40px;padding:5px;background:#eee;color:#333}
+#numbers button.current{background:#8060c5;color:white}
+#numbers button.answered{border:2px solid green}
+#numbers button.review{background:#ffe4a8;color:#654300}
+#result{display:none}
+.review-item{padding:12px;border-bottom:1px solid #eee}
+.correct{color:green}
+.wrong{color:#c62828}
+.small{font-size:13px;color:#777;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>SMART TECH EXAM PORTAL</h1>
+<p>Operating System Online Examination</p>
+<div class="info">
+<span class="pill" id="studentName">Loading...</span>
+<span class="pill">20 Questions</span>
+<span class="pill" id="timer">30:00</span>
+</div>
+</header>
+
+<div id="loading" class="card">Checking login...</div>
+
+<div id="exam" style="display:none">
+<div class="card">
+<div class="info">
+<span class="pill" id="questionCount">Question 1 of 20</span>
+<span class="pill" id="answeredCount">Answered: 0</span>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+</div>
+<div class="card">
+<h2>Question Navigation</h2>
+<div id="numbers"></div>
+<p class="small">Purple: Current | Green: Answered | Yellow: Review</p>
+</div>
+<div class="card">
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button class="secondary" id="reviewBtn" onclick="toggleReview()">Mark for Review</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="danger" onclick="submitExam(false)">Submit Exam</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h1>Exam Completed!</h1>
+<h2 id="score"></h2>
+<p id="details"></p>
+<p id="saveStatus" class="small">Saving result...</p>
+<h2>Answer Review</h2>
+<div id="answerReview"></div>
+<button onclick="location.href='dashboard.html'">Go to Dashboard</button>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+authDomain:"smart-tech-exam-portal.firebaseapp.com",
+projectId:"smart-tech-exam-portal",
+storageBucket:"smart-tech-exam-portal.firebasestorage.app",
+messagingSenderId:"775962726286",
+appId:"1:775962726286:web:653a9015e0cf843f591edf",
+measurementId:"G-QZBDN2CDP6"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const questions=[
+{q:"What is an Operating System?",o:["Hardware device","System software","Programming language","Application"],a:1},
+{q:"Which is an example of an Operating System?",o:["MS Word","Linux","HTML","MySQL"],a:1},
+{q:"What is the main function of an OS?",o:["Manage computer resources","Create websites","Design images","Write documents"],a:0},
+{q:"Which part of OS manages processes?",o:["Kernel","Browser","Compiler","Editor"],a:0},
+{q:"What is a process?",o:["Program in execution","Stored file","Input device","Folder"],a:0},
+{q:"Which scheduling algorithm uses time slices?",o:["FCFS","Round Robin","SJF","Priority only"],a:1},
+{q:"What is multitasking?",o:["Running multiple tasks","Deleting files","Formatting disk","Installing software"],a:0},
+{q:"Which is a deadlock condition?",o:["Mutual exclusion","Compilation","Paging","Booting"],a:0},
+{q:"What is virtual memory?",o:["Memory on a display","Disk space used as memory extension","Cache only","ROM"],a:1},
+{q:"Which memory management technique divides memory into pages?",o:["Paging","Sorting","Scanning","Spooling"],a:0},
+{q:"What is a thread?",o:["Smallest unit of CPU execution","A file type","An input device","A database"],a:0},
+{q:"Which OS is open source?",o:["Linux","Windows only","macOS only","iOS only"],a:0},
+{q:"What is booting?",o:["Starting a computer","Deleting data","Closing a file","Printing"],a:0},
+{q:"Which scheduling algorithm executes the first arriving process first?",o:["Round Robin","FCFS","SJF","Priority"],a:1},
+{q:"What does GUI stand for?",o:["Graphical User Interface","General User Internet","Global Utility Interface","Graphical Unit Input"],a:0},
+{q:"Which is a file management operation?",o:["Create file","Process scheduling","CPU cooling","Compilation"],a:0},
+{q:"What is a semaphore used for?",o:["Process synchronization","Image editing","File compression","Booting"],a:0},
+{q:"What is spooling commonly associated with?",o:["Print jobs","CPU design","Web browsing","Password creation"],a:0},
+{q:"Which memory is volatile?",o:["ROM","RAM","Hard disk","DVD"],a:1},
+{q:"What is the kernel?",o:["Core of an OS","Text editor","Web page","Database table"],a:0}
+];
+
+let current=0,answers=Array(20).fill(null),marked=Array(20).fill(false);
+let student=null,seconds=1800,submitted=false,timerInterval;
+const $=id=>document.getElementById(id);
+
+onAuthStateChanged(auth,async user=>{
+if(!user){location.href="auth.html";return;}
+try{
+student=user;
+const snap=await getDoc(doc(db,"students",user.uid));
+$("studentName").textContent=snap.exists()?snap.data().name:"Student";
+$("loading").style.display="none";
+$("exam").style.display="block";
+render();startTimer();
+}catch(e){$("loading").textContent="Error: "+e.message;}
+});
+
+function render(){
+const q=questions[current];
+$("questionCount").textContent=`Question ${current+1} of 20`;
+$("question").textContent=q.q;
+$("options").innerHTML="";
+q.o.forEach((option,index)=>{
+const label=document.createElement("label");
+label.className="option";
+const radio=document.createElement("input");
+radio.type="radio";radio.name="answer";radio.checked=answers[current]===index;
+radio.addEventListener("change",()=>{
+answers[current]=index;renderNumbers();updateCounts();
+});
+label.append(radio,document.createTextNode(option));
+$("options").appendChild(label);
+});
+$("reviewBtn").textContent=marked[current]?"Remove Review":"Mark for Review";
+$("progressBar").style.width=((current+1)/20*100)+"%";
+renderNumbers();updateCounts();
+}
+
+function renderNumbers(){
+$("numbers").innerHTML="";
+questions.forEach((q,i)=>{
+const b=document.createElement("button");b.textContent=i+1;
+if(i===current)b.classList.add("current");
+if(answers[i]!==null)b.classList.add("answered");
+if(marked[i])b.classList.add("review");
+b.onclick=()=>{current=i;render();};
+$("numbers").appendChild(b);
+});
+}
+function updateCounts(){
+$("answeredCount").textContent="Answered: "+answers.filter(a=>a!==null).length;
+}
+window.nextQuestion=()=>{if(current<19){current++;render();}};
+window.previousQuestion=()=>{if(current>0){current--;render();}};
+window.toggleReview=()=>{marked[current]=!marked[current];render();};
+
+function startTimer(){
+timerInterval=setInterval(()=>{
+if(submitted)return;
+seconds--;
+$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+if(seconds<=0)submitExam(true);
+},1000);
+}
+
+window.submitExam=async timeExpired=>{
+if(submitted)return;
+if(!timeExpired&&!confirm("Are you sure you want to submit?"))return;
+submitted=true;clearInterval(timerInterval);
+const correct=answers.filter((a,i)=>a===questions[i].a).length;
+const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+const unanswered=answers.filter(a=>a===null).length;
+const percentage=Math.round(correct/20*100);
+
+$("exam").style.display="none";$("result").style.display="block";
+$("score").textContent=`Your Score: ${correct} / 20`;
+$("details").textContent=`Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
+
+questions.forEach((q,i)=>{
+const div=document.createElement("div");div.className="review-item";
+const heading=document.createElement("b");heading.textContent=`Q${i+1}. ${q.q}`;
+const p=document.createElement("p");p.className=answers[i]===q.a?"correct":"wrong";
+p.textContent="Your answer: "+(answers[i]===null?"Not answered":q.o[answers[i]]);
+const cp=document.createElement("p");cp.className="correct";cp.textContent="Correct answer: "+q.o[q.a];
+div.append(heading,p,cp);$("answerReview").appendChild(div);
+});
+
+try{
+await addDoc(collection(db,"examResults"),{
+uid:student.uid,studentName:$("studentName").textContent,email:student.email,
+subject:"Operating System",totalQuestions:20,correct,wrong,unanswered,percentage,
+submittedAt:serverTimestamp(),timeExpired
+});
+$("saveStatus").textContent="Result saved successfully!";
+}catch(e){$("saveStatus").textContent="Result save failed: "+e.message;}
+};
+</script>
+</body>
+</html>
+
