@@ -18,17 +18,20 @@ header h2{font-size:19px}
 .welcome p{color:#777;font-size:14px;overflow-wrap:anywhere;margin-top:5px}
 .section-title{color:#6841a5;margin-bottom:15px}
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;border-radius:15px;padding:20px;box-shadow:0 4px 15px #e2d9ef}
+.card{background:white;border-radius:15px;padding:20px;box-shadow:0 4px 15px #e2d9ef;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
 .card h3{color:#6841a5;margin-bottom:10px}
 .card p{color:#777;font-size:13px;margin-bottom:17px}
 .card button{width:100%;padding:11px;border:0;border-radius:8px;background:#8054c7;color:white;font-weight:bold;cursor:pointer}
-.card button:disabled{background:#c8bfd5;cursor:not-allowed}
+.card button:hover{background:#6841a5}
 .history{background:white;padding:20px;border-radius:15px;margin-top:25px;box-shadow:0 4px 15px #e2d9ef}
 .history h2{color:#6841a5;margin-bottom:12px}
 .history-item{padding:13px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.8}
 .history-item:last-child{border-bottom:0}
 .status{text-align:center;color:#b42318;padding:12px;overflow-wrap:anywhere}
 .empty{color:#888;font-size:14px}
+.badge{display:inline-block;background:#eee8ff;color:#6841a5;padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.footer{text-align:center;color:#999;font-size:12px;margin:25px 0 5px}
 </style>
 </head>
 
@@ -52,51 +55,59 @@ header h2{font-size:19px}
 <div class="subjects">
 
 <div class="card">
+<span class="badge">Subject 01</span>
 <h3>Java Programming</h3>
 <p>20 MCQs | 30 Minutes</p>
-<button onclick="openJava()">Start Practice</button>
+<button onclick="openExam('java-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
+<span class="badge">Subject 02</span>
 <h3>Python Programming</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('python-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
+<span class="badge">Subject 03</span>
 <h3>DBMS</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('dbms-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
+<span class="badge">Subject 04</span>
 <h3>C++ Programming</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('cpp-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
+<span class="badge">Subject 05</span>
 <h3>Operating System</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('os-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
+<span class="badge">Subject 06</span>
 <h3>Computer Network</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('cn-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
-<h3>Data Structures</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<span class="badge">Subject 07</span>
+<h3>Data Structures (DSA)</h3>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('dsa-exam.html')">Start Practice</button>
 </div>
 
 <div class="card">
-<h3>Computer Organization</h3>
-<p>Practice Examination</p>
-<button disabled>Coming Soon</button>
+<span class="badge">Subject 08</span>
+<h3>Computer Organization (COA)</h3>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openExam('coa-exam.html')">Start Practice</button>
 </div>
 
 </div>
@@ -107,6 +118,11 @@ header h2{font-size:19px}
 </section>
 
 <p id="status" class="status"></p>
+
+<div class="footer">
+SMART TECH EXAM PORTAL<br>
+Created by Tanvi Bhavsar
+</div>
 
 </div>
 
@@ -138,13 +154,17 @@ const app=getApps().length?getApp():initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-window.openJava=function(){
-location.href="java-exam.html";
+window.openExam=function(file){
+location.href=file;
 };
 
 function safeText(value){
 return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 })[char]);
 }
 
