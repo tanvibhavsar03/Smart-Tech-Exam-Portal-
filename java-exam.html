@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java MCQ Examination | Smart Tech Exam Portal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #f5f0ff;
+  color: #302742;
+  padding: 16px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #60418f12;
+}
+
+header h1 {
+  color: #8061b5;
+  font-size: 23px;
+}
+
+header p {
+  color: #756b83;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.info div {
+  background: #f3edff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timer {
+  color: #a33352;
+}
+
+.progress {
+  height: 8px;
+  background: #e8def8;
+  border-radius: 20px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #8061b5;
+  transition: width .2s;
+}
+
+.exam-card {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #60418f12;
+}
+
+.question-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.question-number {
+  color: #8061b5;
+  font-weight: 700;
+}
+
+.review-btn {
+  border: 1px solid #8061b5;
+  background: white;
+  color: #8061b5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.review-btn.marked {
+  background: #8061b5;
+  color: white;
+}
+
+.question {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid #ded2f0;
+  background: white;
+  border-radius: 10px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 15px;
+  color: #302742;
+}
+
+.option.selected {
+  border: 2px solid #8061b5;
+  background: #f3edff;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.navigation button {
+  flex: 1;
+  min-width: 100px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prev {
+  background: #eee8f8;
+  color: #60418f;
+}
+
+.next {
+  background: #8061b5;
+  color: white;
+}
+
+.submit {
+  background: #a33352;
+  color: white;
+}
+
+.status {
+  margin-top: 20px;
+  color: #756b83;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.result {
+  display: none;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 18px;
+}
+
+.result h2 {
+  color: #8061b5;
+  margin-bottom: 15px;
+}
+
+.result p {
+  margin: 10px 0;
+}
+
+.review-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.correct {
+  color: #21834a;
+  font-weight: 700;
+}
+
+.wrong {
+  color: #b33352;
+  font-weight: 700;
+}
+
+.home-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #8061b5;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+}
+
+@media(max-width:500px) {
+  body { padding: 10px; }
+  .exam-card { padding: 17px; }
+  header h1 { font-size: 20px; }
+  .question { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>✦ SMART TECH EXAM PORTAL</h1>
+  <p>Java Online MCQ Examination</p>
+
+  <div class="info">
+    <div>Subject: Java</div>
+    <div>Questions: 20</div>
+    <div>Time: <span class="timer" id="timer">30:00</span></div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<div class="exam-card" id="examCard">
+
+  <div class="question-top">
+    <span class="question-number" id="questionNumber"></span>
+    <button class="review-btn" id="reviewBtn"
+      onclick="toggleReview()">☆ Mark for Review</button>
+  </div>
+
+  <div class="question" id="questionText"></div>
+
+  <div id="options"></div>
+
+  <div class="navigation">
+    <button class="prev" onclick="previousQuestion()">Previous</button>
+    <button class="next" onclick="nextQuestion()">Next</button>
+    <button class="submit" onclick="submitExam(false)">Submit Exam</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+</div>
+
+<div class="result" id="result">
+  <h2>🎉 Examination Result</h2>
+  <p id="score"></p>
+  <p id="percentage"></p>
+  <p id="correctCount"></p>
+  <p id="wrongCount"></p>
+  <p id="unansweredCount"></p>
+
+  <h3 style="margin-top:25px;color:#8061b5">
+    Answer Review
+  </h3>
+
+  <div id="answerReview"></div>
+
+  <a href="dashboard.html" class="home-btn">
+    Back to Dashboard
+  </a>
+</div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Which keyword is used to create a class in Java?",
+    o: ["function", "class", "define", "object"],
+    a: 1
+  },
+  {
+    q: "Which method is the entry point of a Java program?",
+    o: ["start()", "run()", "main()", "execute()"],
+    a: 2
+  },
+  {
+    q: "Which data type is used to store true or false?",
+    o: ["int", "char", "boolean", "float"],
+    a: 2
+  },
+  {
+    q: "Which keyword is used to inherit a class?",
+    o: ["implements", "extends", "inherits", "super"],
+    a: 1
+  },
+  {
+    q: "Which symbol is used to end a statement in Java?",
+    o: [".", ":", ";", ","],
+    a: 2
+  },
+  {
+    q: "Which of these is not a primitive data type?",
+    o: ["int", "boolean", "String", "char"],
+    a: 2
+  },
+  {
+    q: "Which keyword is used to create an object?",
+    o: ["new", "this", "class", "static"],
+    a: 0
+  },
+  {
+    q: "Which concept means hiding internal implementation details?",
+    o: ["Inheritance", "Encapsulation", "Abstraction", "Polymorphism"],
+    a: 2
+  },
+  {
+    q: "Which loop executes at least once?",
+    o: ["for", "while", "do-while", "foreach"],
+    a: 2
+  },
+  {
+    q: "Which operator checks equality of two values?",
+    o: ["=", "==", "!=", "++"],
+    a: 1
+  },
+  {
+    q: "Which keyword prevents a variable from being reassigned?",
+    o: ["static", "final", "private", "void"],
+    a: 1
+  },
+  {
+    q: "Which package contains the Scanner class?",
+    o: ["java.io", "java.util", "java.lang", "java.net"],
+    a: 1
+  },
+  {
+    q: "Which access modifier allows access from anywhere?",
+    o: ["private", "protected", "default", "public"],
+    a: 3
+  },
+  {
+    q: "Which block handles an exception?",
+    o: ["try", "catch", "finally", "All of these"],
+    a: 3
+  },
+  {
+    q: "Which keyword refers to the current object?",
+    o: ["super", "this", "self", "current"],
+    a: 1
+  },
+  {
+    q: "Which feature allows the same method name with different parameters?",
+    o: ["Overloading", "Overriding", "Inheritance", "Abstraction"],
+    a: 0
+  },
+  {
+    q: "Which collection does not allow duplicate elements?",
+    o: ["ArrayList", "LinkedList", "HashSet", "Vector"],
+    a: 2
+  },
+  {
+    q: "What is the default value of an int instance variable?",
+    o: ["null", "0", "1", "undefined"],
+    a: 1
+  },
+  {
+    q: "Which keyword is used to implement an interface?",
+    o: ["extends", "implements", "interface", "import"],
+    a: 1
+  },
+  {
+    q: "Which statement is used to exit a loop immediately?",
+    o: ["continue", "skip", "break", "return"],
+    a: 2
+  }
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let marked = Array(questions.length).fill(false);
+let timeLeft = 30 * 60;
+let submitted = false;
+let timerInterval;
+
+function showQuestion() {
+  if (submitted) return;
+
+  const q = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (current + 1) + " of " + questions.length;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.o.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+
+    if (answers[current] === index) {
+      button.classList.add("selected");
+    }
+
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    button.onclick = () => {
+      answers[current] = index;
+      showQuestion();
+    };
+
+    options.appendChild(button);
+  });
+
+  const reviewBtn = document.getElementById("reviewBtn");
+  reviewBtn.textContent = marked[current]
+    ? "★ Marked for Review"
+    : "☆ Mark for Review";
+
+  reviewBtn.classList.toggle("marked", marked[current]);
+
+  const attempted = answers.filter(a => a !== null).length;
+  const reviewCount = marked.filter(Boolean).length;
+
+  document.getElementById("status").textContent =
+    "Attempted: " + attempted +
+    " / 20 | Not Attempted: " + (20 - attempted) +
+    " | Marked for Review: " + reviewCount;
+
+  document.getElementById("progressBar").style.width =
+    (attempted / 20 * 100) + "%";
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  }
+}
+
+function previousQuestion() {
+  if (current > 0) {
+    current--;
+    showQuestion();
+  }
+}
+
+function toggleReview() {
+  marked[current] = !marked[current];
+  showQuestion();
+}
+
+function updateTimer() {
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  document.getElementById("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    submitExam(true);
+    return;
+  }
+
+  timeLeft--;
+}
+
+function submitExam(autoSubmit) {
+  if (submitted) return;
+
+  if (!autoSubmit) {
+    const confirmSubmit = confirm(
+      "Are you sure you want to submit your examination?"
+    );
+
+    if (!confirmSubmit) return;
+  }
+
+  submitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+
+  questions.forEach((q, index) => {
+    if (answers[index] === null) {
+      unanswered++;
+    } else if (answers[index] === q.a) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const percentage = (correct / questions.length) * 100;
+
+  document.getElementById("examCard").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("score").textContent =
+    "Your Score: " + correct + " / 20";
+
+  document.getElementById("percentage").textContent =
+    "Percentage: " + percentage.toFixed(2) + "%";
+
+  document.getElementById("correctCount").textContent =
+    "Correct Answers: " + correct;
+
+  document.getElementById("wrongCount").textContent =
+    "Wrong Answers: " + wrong;
+
+  document.getElementById("unansweredCount").textContent =
+    "Unanswered: " + unanswered;
+
+  if (autoSubmit) {
+    document.getElementById("score").textContent +=
+      " (Time is over)";
+  }
+
+  const review = document.getElementById("answerReview");
+  review.innerHTML = "";
+
+  questions.forEach((q, index) => {
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    const resultText =
+      answers[index] === null
+        ? "Not Attempted"
+        : answers[index] === q.a
+          ? "Correct"
+          : "Incorrect";
+
+    const resultClass =
+      answers[index] === q.a ? "correct" : "wrong";
+
+    item.innerHTML =
+      "<strong>Q" + (index + 1) + ". " + q.q + "</strong><br>" +
+      "Your Answer: " +
+      (answers[index] === null
+        ? "Not Attempted"
+        : q.o[answers[index]]) +
+      "<br>Correct Answer: " + q.o[q.a] +
+      "<br><span class='" + resultClass + "'>" +
+      resultText + "</span>";
+
+    review.appendChild(item);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+showQuestion();
+updateTimer();
+
+timerInterval = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
