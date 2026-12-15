@@ -116,11 +116,6 @@ button {
   color: white;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
 .result {
   text-align: center;
 }
@@ -186,9 +181,7 @@ button:disabled {
   <div class="question-box">
 
     <div id="questionNo"></div>
-
     <h3 id="question"></h3>
-
     <div id="options"></div>
 
     <div class="actions">
@@ -206,13 +199,9 @@ button:disabled {
 <div id="resultArea" class="result hidden">
 
   <h2>Examination Result</h2>
-
   <h3 id="score"></h3>
-
   <p id="details"></p>
-
   <p id="saveStatus"></p>
-
   <div id="answerReview"></div>
 
   <button class="primary" onclick="location.href='dashboard.html'">
@@ -225,27 +214,23 @@ button:disabled {
 
 <script type="module">
 
-// FIREBASE IMPORTS - VERSION 12.6.0
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  initializeApp,
+  getApps,
+  getApp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
   onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
   getFirestore,
   collection,
   addDoc,
   serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-
-// FIREBASE CONFIGURATION
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
@@ -253,155 +238,36 @@ const firebaseConfig = {
   projectId: "smart-tech-exam-portal",
   storageBucket: "smart-tech-exam-portal.firebasestorage.app",
   messagingSenderId: "775962726286",
-  appId: "1:775962726286:web:653a9015e0cf843f591edf"
+  appId: "1:775962726286:web:653a9015e0cf843f591edf",
+  measurementId: "G-QZBDN2CDP6"
 };
 
-
-// INITIALIZE FIREBASE
-
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-
-// JAVA QUESTIONS
-
 const questions = [
-
-{
-  q: "Who developed Java?",
-  o: ["Microsoft", "Sun Microsystems", "Google", "IBM"],
-  a: 1
-},
-
-{
-  q: "Java is a ______ language.",
-  o: ["Procedural", "Object-oriented", "Machine", "Assembly"],
-  a: 1
-},
-
-{
-  q: "Which keyword is used to create a class?",
-  o: ["class", "Class", "create", "new"],
-  a: 0
-},
-
-{
-  q: "Which method is the entry point of Java?",
-  o: ["start()", "run()", "main()", "init()"],
-  a: 2
-},
-
-{
-  q: "Which symbol ends a Java statement?",
-  o: [":", ";", "!", "."],
-  a: 1
-},
-
-{
-  q: "Which data type stores true or false?",
-  o: ["int", "char", "boolean", "float"],
-  a: 2
-},
-
-{
-  q: "Which keyword creates an object?",
-  o: ["class", "new", "this", "static"],
-  a: 1
-},
-
-{
-  q: "Which is not a primitive data type?",
-  o: ["int", "boolean", "String", "char"],
-  a: 2
-},
-
-{
-  q: "Which loop executes at least once?",
-  o: ["for", "while", "do-while", "foreach"],
-  a: 2
-},
-
-{
-  q: "Which keyword is used for inheritance?",
-  o: ["implements", "extends", "inherits", "super"],
-  a: 1
-},
-
-{
-  q: "Which keyword prevents inheritance?",
-  o: ["static", "final", "private", "void"],
-  a: 1
-},
-
-{
-  q: "Which package is imported automatically?",
-  o: ["java.util", "java.io", "java.lang", "java.net"],
-  a: 2
-},
-
-{
-  q: "Which operator compares equality?",
-  o: ["=", "==", "!=", "<="],
-  a: 1
-},
-
-{
-  q: "Array indexing starts from?",
-  o: ["0", "1", "-1", "2"],
-  a: 0
-},
-
-{
-  q: "Which block handles exceptions?",
-  o: ["try", "catch", "finally", "All of these"],
-  a: 3
-},
-
-{
-  q: "Which keyword refers to the current object?",
-  o: ["super", "this", "self", "current"],
-  a: 1
-},
-
-{
-  q: "Which method converts a string to integer?",
-  o: [
-    "Integer.parseInt()",
-    "String.toInt()",
-    "parse.String()",
-    "int.value()"
-  ],
-  a: 0
-},
-
-{
-  q: "Which collection does not allow duplicate elements?",
-  o: ["List", "Set", "ArrayList", "Vector"],
-  a: 1
-},
-
-{
-  q: "Which keyword is used to inherit an interface?",
-  o: ["extends", "implements", "interface", "import"],
-  a: 1
-},
-
-{
-  q: "JVM stands for?",
-  o: [
-    "Java Variable Method",
-    "Java Virtual Machine",
-    "Java Verified Mode",
-    "Joint Virtual Machine"
-  ],
-  a: 1
-}
-
+  {q:"Who developed Java?",o:["Microsoft","Sun Microsystems","Google","IBM"],a:1},
+  {q:"Java is a ______ language.",o:["Procedural","Object-oriented","Machine","Assembly"],a:1},
+  {q:"Which keyword is used to create a class?",o:["class","Class","create","new"],a:0},
+  {q:"Which method is the entry point of Java?",o:["start()","run()","main()","init()"],a:2},
+  {q:"Which symbol ends a Java statement?",o:[":",";","!","."],a:1},
+  {q:"Which data type stores true or false?",o:["int","char","boolean","float"],a:2},
+  {q:"Which keyword creates an object?",o:["class","new","this","static"],a:1},
+  {q:"Which is not a primitive data type?",o:["int","boolean","String","char"],a:2},
+  {q:"Which loop executes at least once?",o:["for","while","do-while","foreach"],a:2},
+  {q:"Which keyword is used for inheritance?",o:["implements","extends","inherits","super"],a:1},
+  {q:"Which keyword prevents inheritance?",o:["static","final","private","void"],a:1},
+  {q:"Which package is imported automatically?",o:["java.util","java.io","java.lang","java.net"],a:2},
+  {q:"Which operator compares equality?",o:["=","==","!=","<="],a:1},
+  {q:"Array indexing starts from?",o:["0","1","-1","2"],a:0},
+  {q:"Which block handles exceptions?",o:["try","catch","finally","All of these"],a:3},
+  {q:"Which keyword refers to the current object?",o:["super","this","self","current"],a:1},
+  {q:"Which method converts a string to integer?",o:["Integer.parseInt()","String.toInt()","parse.String()","int.value()"],a:0},
+  {q:"Which collection does not allow duplicate elements?",o:["List","Set","ArrayList","Vector"],a:1},
+  {q:"Which keyword is used to inherit an interface?",o:["extends","implements","interface","import"],a:0},
+  {q:"JVM stands for?",o:["Java Variable Method","Java Virtual Machine","Java Verified Mode","Joint Virtual Machine"],a:1}
 ];
-
-
-// EXAM VARIABLES
 
 let current = 0;
 let answers = {};
@@ -413,9 +279,6 @@ let timerInterval = null;
 
 const $ = id => document.getElementById(id);
 
-
-// DISPLAY QUESTION
-
 function showQuestion() {
 
   const item = questions[current];
@@ -424,17 +287,14 @@ function showQuestion() {
     `Question ${current + 1} of ${questions.length}`;
 
   $("question").textContent = item.q;
-
   $("options").innerHTML = "";
 
   item.o.forEach((option, index) => {
 
     const label = document.createElement("label");
-
     label.className = "option";
 
     const radio = document.createElement("input");
-
     radio.type = "radio";
     radio.name = "answer";
     radio.value = index;
@@ -444,11 +304,7 @@ function showQuestion() {
       answers[current] = index;
     });
 
-    label.append(
-      radio,
-      document.createTextNode(option)
-    );
-
+    label.append(radio, document.createTextNode(option));
     $("options").appendChild(label);
 
   });
@@ -458,47 +314,28 @@ function showQuestion() {
 
 }
 
-
-// NEXT QUESTION
-
 window.nextQuestion = () => {
-
   if (current < questions.length - 1) {
     current++;
     showQuestion();
   }
-
 };
 
-
-// PREVIOUS QUESTION
-
 window.previousQuestion = () => {
-
   if (current > 0) {
     current--;
     showQuestion();
   }
-
 };
 
-
-// MARK FOR REVIEW
-
 window.toggleReview = () => {
-
   if (marked.has(current)) {
     marked.delete(current);
   } else {
     marked.add(current);
   }
-
   showQuestion();
-
 };
-
-
-// TIMER
 
 function updateTimer() {
 
@@ -506,24 +343,17 @@ function updateTimer() {
   const sec = remaining % 60;
 
   $("timer").textContent =
-    `Time: ${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    `Time: ${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
 
   if (remaining <= 0) {
-
     clearInterval(timerInterval);
-
     submitExam(true);
-
     return;
-
   }
 
   remaining--;
 
 }
-
-
-// SUBMIT EXAM
 
 window.submitExam = async (autoSubmit) => {
 
@@ -535,41 +365,26 @@ window.submitExam = async (autoSubmit) => {
   }
 
   submitted = true;
-
   clearInterval(timerInterval);
 
   let correct = 0;
   let wrong = 0;
   let unanswered = 0;
 
-
-  // CALCULATE RESULT
-
   questions.forEach((q, i) => {
-
     if (answers[i] === undefined) {
       unanswered++;
-    }
-
-    else if (answers[i] === q.a) {
+    } else if (answers[i] === q.a) {
       correct++;
-    }
-
-    else {
+    } else {
       wrong++;
     }
-
   });
-
 
   const percentage =
     Math.round((correct / questions.length) * 100);
 
-
-  // DISPLAY RESULT
-
   $("examArea").classList.add("hidden");
-
   $("resultArea").classList.remove("hidden");
 
   $("score").textContent =
@@ -578,91 +393,59 @@ window.submitExam = async (autoSubmit) => {
   $("details").textContent =
     `Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
 
-
-  // ANSWER REVIEW
-
   $("answerReview").innerHTML = "<h3>Answer Review</h3>";
 
   questions.forEach((q, i) => {
 
     const div = document.createElement("div");
-
     div.className = "review-item";
 
     const title = document.createElement("b");
-
     title.textContent = `Q${i + 1}. ${q.q}`;
 
     const chosen = document.createElement("p");
-
     chosen.textContent =
       "Your answer: " +
-      (answers[i] === undefined
-        ? "Not answered"
-        : q.o[answers[i]]);
+      (answers[i] === undefined ? "Not answered" : q.o[answers[i]]);
 
     const correctAnswer = document.createElement("p");
-
-    correctAnswer.textContent =
-      "Correct answer: " + q.o[q.a];
+    correctAnswer.textContent = "Correct answer: " + q.o[q.a];
 
     div.append(title, chosen, correctAnswer);
-
     $("answerReview").appendChild(div);
 
   });
-
-
-  // SAVE RESULT TO FIRESTORE
 
   $("saveStatus").textContent = "Saving result...";
 
   try {
 
     await addDoc(collection(db, "examResults"), {
-
       uid: currentUser.uid,
-
       studentName: currentUser.displayName || "",
-
       email: currentUser.email,
-
       subject: "Java",
-
       totalQuestions: 20,
-
       correct: correct,
-
       wrong: wrong,
-
       unanswered: unanswered,
-
       percentage: percentage,
-
       submittedAt: serverTimestamp(),
-
       timeExpired: autoSubmit
-
     });
 
-    $("saveStatus").textContent =
-      "Result saved successfully!";
+    $("saveStatus").textContent = "Result saved successfully!";
 
-  }
-
-  catch (error) {
+  } catch (error) {
 
     console.error("Result saving error:", error);
 
     $("saveStatus").textContent =
-      "Result could not be saved. " + error.message;
+      "Result could not be saved: " + error.message;
 
   }
 
 };
-
-
-// CHECK LOGIN STATUS
 
 onAuthStateChanged(auth, (user) => {
 
@@ -676,9 +459,7 @@ onAuthStateChanged(auth, (user) => {
 
     timerInterval = setInterval(updateTimer, 1000);
 
-  }
-
-  else {
+  } else {
 
     location.replace("auth.html");
 
