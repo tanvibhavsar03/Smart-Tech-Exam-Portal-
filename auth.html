@@ -296,7 +296,10 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
   try {
     showMessage("Logging in...");
     await signInWithEmailAndPassword(auth, email, password);
-    showMessage("Login successful!");
+
+showMessage("Login successful!");
+
+window.location.href = "dashboard.html";
   } catch (error) {
     showMessage(error.message);
   }
