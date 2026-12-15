@@ -7,287 +7,247 @@
 <title>Dashboard | Smart Tech Exam Portal</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f5f0ff;
-  color: #333;
-}
-
-header {
-  background: #8054c7;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-header h2 {
-  font-size: 19px;
-}
-
-.logout {
-  padding: 9px 15px;
-  border: 1px solid white;
-  border-radius: 8px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 18px;
-}
-
-.welcome {
-  background: white;
-  padding: 24px;
-  border-radius: 16px;
-  margin-bottom: 25px;
-  box-shadow: 0 4px 18px #ddd3ef;
-}
-
-.welcome h1 {
-  color: #6841a5;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.welcome p {
-  color: #777;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.section-title {
-  color: #6841a5;
-  margin-bottom: 15px;
-}
-
-.subjects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.card {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 4px 15px #e2d9ef;
-}
-
-.card h3 {
-  color: #6841a5;
-  margin-bottom: 9px;
-}
-
-.card p {
-  color: #777;
-  font-size: 13px;
-  margin-bottom: 17px;
-}
-
-.card button {
-  width: 100%;
-  padding: 11px;
-  border: none;
-  border-radius: 8px;
-  background: #8054c7;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.card button:disabled {
-  background: #c8bfd5;
-  cursor: not-allowed;
-}
-
-.history {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 25px;
-  box-shadow: 0 4px 15px #e2d9ef;
-}
-
-.history p {
-  color: #888;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-#status {
-  color: #b42318;
-  text-align: center;
-  padding: 15px;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f0ff;color:#333}
+header{background:#8054c7;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h2{font-size:19px}
+.logout{padding:10px 16px;border:1px solid white;border-radius:8px;background:transparent;color:white;cursor:pointer}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.welcome{background:white;padding:24px;border-radius:16px;margin-bottom:25px;box-shadow:0 4px 18px #ddd3ef}
+.welcome h1{color:#6841a5;font-size:24px;margin-bottom:9px}
+.welcome p{color:#777;font-size:14px;overflow-wrap:anywhere;margin-top:5px}
+.section-title{color:#6841a5;margin-bottom:15px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border-radius:15px;padding:20px;box-shadow:0 4px 15px #e2d9ef}
+.card h3{color:#6841a5;margin-bottom:10px}
+.card p{color:#777;font-size:13px;margin-bottom:17px}
+.card button{width:100%;padding:11px;border:0;border-radius:8px;background:#8054c7;color:white;font-weight:bold;cursor:pointer}
+.card button:disabled{background:#c8bfd5;cursor:not-allowed}
+.history{background:white;padding:20px;border-radius:15px;margin-top:25px;box-shadow:0 4px 15px #e2d9ef}
+.history h2{color:#6841a5;margin-bottom:12px}
+.history-item{padding:13px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.8}
+.history-item:last-child{border-bottom:0}
+.status{text-align:center;color:#b42318;padding:12px;overflow-wrap:anywhere}
+.empty{color:#888;font-size:14px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h2>SMART TECH EXAM PORTAL</h2>
-  <button class="logout" id="logoutBtn">Logout</button>
+<h2>SMART TECH EXAM PORTAL</h2>
+<button class="logout" id="logoutBtn">Logout</button>
 </header>
 
 <div class="container">
 
-  <section class="welcome">
-    <h1>Welcome, <span id="studentName">Student</span>!</h1>
-    <p id="studentEmail">Loading email...</p>
-    <p style="margin-top:12px">
-      Learn • Practice • Test • Improve
-    </p>
-  </section>
+<section class="welcome">
+<h1>Welcome, <span id="studentName">Student</span>!</h1>
+<p id="studentEmail">Loading email...</p>
+<p>Learn • Practice • Test • Improve</p>
+</section>
 
-  <h2 class="section-title">Available Subjects</h2>
+<h2 class="section-title">Available Subjects</h2>
 
-  <div class="subjects">
+<div class="subjects">
 
-    <div class="card">
-      <h3>Java Programming</h3>
-      <p>20 MCQs | 30 Minutes</p>
-      <button onclick="openJava()">Start Practice</button>
-    </div>
+<div class="card">
+<h3>Java Programming</h3>
+<p>20 MCQs | 30 Minutes</p>
+<button onclick="openJava()">Start Practice</button>
+</div>
 
-    <div class="card">
-      <h3>Python Programming</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>Python Programming</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>DBMS</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>DBMS</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>C++ Programming</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>C++ Programming</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>Operating System</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>Operating System</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>Computer Network</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>Computer Network</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>Data Structures</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>Data Structures</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-    <div class="card">
-      <h3>Computer Organization</h3>
-      <p>Practice Examination</p>
-      <button disabled>Coming Soon</button>
-    </div>
+<div class="card">
+<h3>Computer Organization</h3>
+<p>Practice Examination</p>
+<button disabled>Coming Soon</button>
+</div>
 
-  </div>
+</div>
 
-  <section class="history">
-    <h2 class="section-title">Exam History</h2>
-    <p>Your completed exam results will be available here soon.</p>
-  </section>
+<section class="history">
+<h2>Exam History</h2>
+<div id="historyList" class="empty">Loading exam history...</div>
+</section>
 
-  <p id="status"></p>
+<p id="status" class="status"></p>
 
 </div>
 
 <script type="module">
 
-import { initializeApp, getApps, getApp }
+import {initializeApp,getApps,getApp}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged,
-  signOut
+getAuth,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc
+getFirestore,doc,getDoc,collection,
+query,where,getDocs
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
-  authDomain: "smart-tech-exam-portal.firebaseapp.com",
-  projectId: "smart-tech-exam-portal",
-  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
-  messagingSenderId: "775962726286",
-  appId: "1:775962726286:web:653a9015e0cf843f591edf",
-  measurementId: "G-QZBDN2CDP6"
+const firebaseConfig={
+apiKey:"AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+authDomain:"smart-tech-exam-portal.firebaseapp.com",
+projectId:"smart-tech-exam-portal",
+storageBucket:"smart-tech-exam-portal.firebasestorage.app",
+messagingSenderId:"775962726286",
+appId:"1:775962726286:web:653a9015e0cf843f591edf",
+measurementId:"G-QZBDN2CDP6"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=getApps().length?getApp():initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-window.openJava = function() {
-  window.location.href = "java-exam.html";
+window.openJava=function(){
+location.href="java-exam.html";
 };
 
-onAuthStateChanged(auth, async (user) => {
+function safeText(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
 
-  if (!user) {
-    window.location.replace("auth.html");
-    return;
-  }
+async function loadHistory(uid){
 
-  try {
-    const studentRef = doc(db, "students", user.uid);
-    const studentSnap = await getDoc(studentRef);
+const historyList=document.getElementById("historyList");
 
-    let name = user.displayName || "Student";
+try{
 
-    if (studentSnap.exists()) {
-      name = studentSnap.data().name || name;
-    }
+const q=query(
+collection(db,"examResults"),
+where("uid","==",uid)
+);
 
-    document.getElementById("studentName").textContent = name;
-    document.getElementById("studentEmail").textContent = user.email || "";
+const snapshot=await getDocs(q);
 
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Unable to load student details: " + error.message;
-  }
+if(snapshot.empty){
+historyList.innerHTML='<p class="empty">No exams completed yet.</p>';
+return;
+}
+
+const records=[];
+
+snapshot.forEach(item=>{
+records.push(item.data());
+});
+
+records.sort((a,b)=>{
+const timeA=a.submittedAt?.seconds||0;
+const timeB=b.submittedAt?.seconds||0;
+return timeB-timeA;
+});
+
+historyList.innerHTML=records.map(record=>{
+
+let date="Date unavailable";
+
+if(record.submittedAt?.toDate){
+date=record.submittedAt.toDate().toLocaleString();
+}
+
+return `
+<div class="history-item">
+<b>${safeText(record.subject||"Exam")}</b><br>
+Score: ${safeText(record.correct)} / ${safeText(record.totalQuestions)}<br>
+Percentage: ${safeText(record.percentage)}%<br>
+Date: ${safeText(date)}
+</div>
+`;
+
+}).join("");
+
+}catch(error){
+
+historyList.textContent="Unable to load history: "+error.message;
+
+}
+
+}
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user){
+location.replace("auth.html");
+return;
+}
+
+try{
+
+const studentRef=doc(db,"students",user.uid);
+const studentSnap=await getDoc(studentRef);
+
+let name=user.displayName||"Student";
+
+if(studentSnap.exists()){
+name=studentSnap.data().name||name;
+}
+
+document.getElementById("studentName").textContent=name;
+document.getElementById("studentEmail").textContent=user.email||"";
+
+await loadHistory(user.uid);
+
+}catch(error){
+
+document.getElementById("status").textContent=
+"Unable to load details: "+error.message;
+
+}
 
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    window.location.replace("auth.html");
-  } catch (error) {
-    document.getElementById("status").textContent = error.message;
-  }
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+
+try{
+await signOut(auth);
+location.replace("auth.html");
+}catch(error){
+document.getElementById("status").textContent=error.message;
+}
+
 });
 
 </script>
-
 </body>
 </html>
