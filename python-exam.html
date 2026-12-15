@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Online Examination | Smart Tech Exam Portal</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f0ff;color:#29233d;padding:16px}
+.container{max-width:850px;margin:auto}
+header,.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 15px #ddd}
+h1{color:#7652bd;font-size:24px}
+h2{font-size:19px;margin-bottom:12px}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.pill{background:#eee8ff;color:#6543a6;padding:9px 13px;border-radius:20px;font-weight:bold}
+#timer{background:#ffe6e6;color:#c62828}
+.progress{height:8px;background:#eee;border-radius:10px;margin:15px 0}
+#progressBar{height:8px;width:0;background:#8b65d1;border-radius:10px}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:10px;cursor:pointer}
+.option:has(input:checked){background:#eee8ff;border-color:#8965cb}
+.option input{margin-right:9px}
+button{border:0;padding:12px 17px;border-radius:9px;background:#8060c5;color:white;font-weight:bold;cursor:pointer;margin:5px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#eee8ff;color:#6543a6}
+.danger{background:#d9534f}
+#numbers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#numbers button{width:40px;height:40px;padding:5px;background:#eee;color:#333}
+#numbers button.current{background:#8060c5;color:white}
+#numbers button.answered{border:2px solid #3a9b68}
+#numbers button.review{background:#ffe4a8;color:#654300}
+.small{color:#777;font-size:13px;margin-top:8px}
+#result{display:none}
+.review-item{padding:12px;border-bottom:1px solid #eee}
+.correct{color:green}
+.wrong{color:#c62828}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>SMART TECH EXAM PORTAL</h1>
+<p>Python Online Examination</p>
+<div class="info">
+<span class="pill" id="studentName">Loading student...</span>
+<span class="pill">20 Questions</span>
+<span class="pill" id="timer">30:00</span>
+</div>
+</header>
+
+<div id="loading" class="card">Checking login...</div>
+
+<div id="exam" style="display:none">
+<div class="card">
+<div class="info">
+<span class="pill" id="questionCount">Question 1 of 20</span>
+<span class="pill" id="answeredCount">Answered: 0</span>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p class="small">Select one correct answer.</p>
+</div>
+
+<div class="card">
+<h2>Question Navigation</h2>
+<div id="numbers"></div>
+<p class="small">Purple = Current | Green border = Answered | Yellow = Review</p>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="toggleReview()" class="secondary" id="reviewBtn">Mark for Review</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="danger" onclick="submitExam(false)">Submit Exam</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h1>Exam Completed!</h1>
+<h2 id="score"></h2>
+<p id="details"></p>
+<p id="saveStatus" class="small">Saving result...</p>
+<div id="answerReview"></div>
+<button onclick="location.href='dashboard.html'">Go to Dashboard</button>
+</div>
+
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,addDoc,collection,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+  authDomain: "smart-tech-exam-portal.firebaseapp.com",
+  projectId: "smart-tech-exam-portal",
+  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+  messagingSenderId: "775962726286",
+  appId: "1:775962726286:web:653a9015e0cf843f591edf",
+  measurementId: "G-QZBDN2CDP6"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const questions=[
+{q:"Who developed Python?",o:["Dennis Ritchie","James Gosling","Guido van Rossum","Bjarne Stroustrup"],a:2},
+{q:"Which symbol is used for comments in Python?",o:["//","#","/*","--"],a:1},
+{q:"Which function is used to display output?",o:["input()","print()","display()","show()"],a:1},
+{q:"Which keyword is used to define a function?",o:["function","define","def","fun"],a:2},
+{q:"Which of these is a Python list?",o:["(1,2,3)","[1,2,3]","{1,2,3}","<1,2,3>"],a:1},
+{q:"Which data type stores True or False?",o:["int","str","bool","float"],a:2},
+{q:"Which operator is used for exponentiation?",o:["^","**","//","%"],a:1},
+{q:"Which loop is used to iterate over a sequence?",o:["for","switch","do","repeat"],a:0},
+{q:"Which keyword is used for decision making?",o:["loop","if","def","class"],a:1},
+{q:"Which function gets input from the user?",o:["scan()","get()","input()","read()"],a:2},
+{q:"What is the extension of a Python file?",o:[".java",".py",".html",".cpp"],a:1},
+{q:"Which data type is immutable?",o:["list","dictionary","set","tuple"],a:3},
+{q:"Which keyword is used to create a class?",o:["object","class","define","struct"],a:1},
+{q:"What does len() return?",o:["Length","Data type","Memory","Value"],a:0},
+{q:"Which operator checks equality?",o:["=","!=","==",">"],a:2},
+{q:"Which statement is used to stop a loop?",o:["stop","exit","break","end"],a:2},
+{q:"Which collection stores key-value pairs?",o:["List","Tuple","Dictionary","String"],a:2},
+{q:"Which keyword handles exceptions?",o:["catch","try","error","check"],a:1},
+{q:"Which function converts a value to integer?",o:["str()","float()","int()","bool()"],a:2},
+{q:"Python is which type of language?",o:["Low-level","High-level","Machine language","Assembly"],a:1}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let marked=Array(questions.length).fill(false);
+let student=null;
+let seconds=1800;
+let submitted=false;
+let timerInterval=null;
+
+const $=id=>document.getElementById(id);
+
+onAuthStateChanged(auth,async user=>{
+if(!user){location.href="auth.html";return;}
+try{
+student=user;
+const snap=await getDoc(doc(db,"students",user.uid));
+const name=snap.exists()?snap.data().name:"Student";
+$("studentName").textContent=name;
+$("loading").style.display="none";
+$("exam").style.display="block";
+render();
+startTimer();
+}catch(error){
+$("loading").textContent="Error loading profile: "+error.message;
+}
+});
+
+function render(){
+const q=questions[current];
+$("questionCount").textContent=`Question ${current+1} of ${questions.length}`;
+$("question").textContent=q.q;
+$("options").innerHTML="";
+q.o.forEach((option,index)=>{
+const label=document.createElement("label");
+label.className="option";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.checked=answers[current]===index;
+radio.addEventListener("change",()=>{
+answers[current]=index;
+renderNumbers();
+updateCounts();
+});
+label.append(radio,document.createTextNode(option));
+$("options").appendChild(label);
+});
+$("reviewBtn").textContent=marked[current]?"Remove Review":"Mark for Review";
+$("progressBar").style.width=((current+1)/questions.length*100)+"%";
+renderNumbers();
+updateCounts();
+}
+
+function renderNumbers(){
+$("numbers").innerHTML="";
+questions.forEach((q,i)=>{
+const b=document.createElement("button");
+b.textContent=i+1;
+if(i===current)b.classList.add("current");
+if(answers[i]!==null)b.classList.add("answered");
+if(marked[i])b.classList.add("review");
+b.addEventListener("click",()=>{current=i;render();});
+$("numbers").appendChild(b);
+});
+}
+
+function updateCounts(){
+$("answeredCount").textContent="Answered: "+answers.filter(a=>a!==null).length;
+}
+
+window.nextQuestion=()=>{if(current<questions.length-1){current++;render();}};
+window.previousQuestion=()=>{if(current>0){current--;render();}};
+window.toggleReview=()=>{marked[current]=!marked[current];render();};
+
+function startTimer(){
+timerInterval=setInterval(()=>{
+if(submitted)return;
+seconds--;
+$("timer").textContent=
+String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+String(seconds%60).padStart(2,"0");
+if(seconds<=0)submitExam(true);
+},1000);
+}
+
+window.submitExam=async timeExpired=>{
+if(submitted)return;
+if(!timeExpired&&!confirm("Are you sure you want to submit your exam?"))return;
+
+submitted=true;
+clearInterval(timerInterval);
+
+const correct=answers.filter((a,i)=>a===questions[i].a).length;
+const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+const unanswered=answers.filter(a=>a===null).length;
+const percentage=Math.round(correct/questions.length*100);
+
+$("exam").style.display="none";
+$("result").style.display="block";
+$("score").textContent=`Your Score: ${correct} / ${questions.length}`;
+$("details").textContent=`Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
+
+$("answerReview").innerHTML="<h2>Answer Review</h2>";
+questions.forEach((q,i)=>{
+const div=document.createElement("div");
+div.className="review-item";
+const status=answers[i]===q.a?"correct":"wrong";
+div.innerHTML=`<b>Q${i+1}. ${q.q}</b><p class="${status}">Your answer: ${answers[i]===null?"Not answered":q.o[answers[i]]}</p><p class="correct">Correct answer: ${q.o[q.a]}</p>`;
+$("answerReview").appendChild(div);
+});
+
+try{
+await addDoc(collection(db,"examResults"),{
+uid:student.uid,
+studentName:$("studentName").textContent,
+email:student.email,
+subject:"Python",
+totalQuestions:20,
+correct,
+wrong,
+unanswered,
+percentage,
+submittedAt:serverTimestamp(),
+timeExpired
+});
+$("saveStatus").textContent="Result saved successfully!";
+}catch(error){
+$("saveStatus").textContent="Result save failed: "+error.message;
+}
+};
+</script>
+</body>
+</html>
