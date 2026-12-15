@@ -685,6 +685,26 @@ function selectSubject(subject) {
   alert(subject + " selected! Student login and examination system will be connected in the next development phase.");
 }
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
+  authDomain: "smart-tech-exam-portal.firebaseapp.com",
+  projectId: "smart-tech-exam-portal",
+  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+  messagingSenderId: "775962726286",
+  appId: "1:775962726286:web:653a9015e0cf843f591edf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+console.log("Firebase Connected Successfully!");
+</script>
 </body>
 </html>
