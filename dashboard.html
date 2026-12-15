@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Dashboard | Smart Tech Exam Portal</title>
+<title>Dashboard | Smart Tech Exam Portal</title>
 
 <style>
 * {
@@ -15,29 +15,14 @@
 }
 
 body {
-  background: #f4f0ff;
-  color: #30264a;
-  padding: 16px;
-}
-
-.container {
-  max-width: 1000px;
-  margin: auto;
+  background: #f5f0ff;
+  color: #333;
 }
 
 header {
-  background: #7654c8;
+  background: #8054c7;
   color: white;
-  padding: 25px;
-  border-radius: 16px;
-  margin-bottom: 20px;
-}
-
-header h2 {
-  margin-bottom: 8px;
-}
-
-.top {
+  padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,176 +30,196 @@ header h2 {
   flex-wrap: wrap;
 }
 
+header h2 {
+  font-size: 19px;
+}
+
 .logout {
-  border: none;
-  background: white;
-  color: #7654c8;
-  padding: 11px 18px;
-  border-radius: 9px;
-  font-weight: bold;
+  padding: 9px 15px;
+  border: 1px solid white;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
   cursor: pointer;
 }
 
-.profile, .subject-section, .history {
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.welcome {
   background: white;
-  padding: 22px;
-  border-radius: 15px;
-  margin-bottom: 18px;
-  box-shadow: 0 3px 12px #00000010;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px #ddd3ef;
 }
 
-.profile h3, .subject-section h3, .history h3 {
-  color: #7654c8;
-  margin-bottom: 12px;
+.welcome h1 {
+  color: #6841a5;
+  font-size: 24px;
+  margin-bottom: 8px;
 }
 
-.profile p {
-  margin: 8px 0;
+.welcome p {
+  color: #777;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
-.subject-grid {
+.section-title {
+  color: #6841a5;
+  margin-bottom: 15px;
+}
+
+.subjects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
 }
 
-.subject-card {
-  background: #f8f5ff;
-  border: 1px solid #e6dcff;
-  padding: 18px;
-  border-radius: 12px;
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px #e2d9ef;
 }
 
-.subject-card h4 {
-  margin-bottom: 12px;
+.card h3 {
+  color: #6841a5;
+  margin-bottom: 9px;
 }
 
-.subject-card button {
+.card p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.card button {
   width: 100%;
-  border: none;
   padding: 11px;
+  border: none;
   border-radius: 8px;
-  background: #7654c8;
+  background: #8054c7;
   color: white;
   font-weight: bold;
   cursor: pointer;
 }
 
-.subject-card button:disabled {
-  background: #c9c1d9;
+.card button:disabled {
+  background: #c8bfd5;
   cursor: not-allowed;
 }
 
-#status {
-  margin-top: 12px;
-  font-size: 14px;
-  color: #655d70;
+.history {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 25px;
+  box-shadow: 0 4px 15px #e2d9ef;
 }
 
 .history p {
-  color: #777;
+  color: #888;
+  margin-top: 10px;
   font-size: 14px;
 }
 
-@media(max-width:500px) {
-  body {
-    padding: 10px;
-  }
-
-  header, .profile, .subject-section, .history {
-    padding: 16px;
-  }
+#status {
+  color: #b42318;
+  text-align: center;
+  padding: 15px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <header>
-  <div class="top">
-    <div>
-      <h2>SMART TECH EXAM PORTAL</h2>
-      <p>Student Dashboard</p>
-    </div>
-
-    <button class="logout" id="logoutBtn">Logout</button>
-  </div>
+  <h2>SMART TECH EXAM PORTAL</h2>
+  <button class="logout" id="logoutBtn">Logout</button>
 </header>
 
-<section class="profile">
-  <h3>Welcome, Student!</h3>
-  <p><b>Name:</b> <span id="studentName">Loading...</span></p>
-  <p><b>Email:</b> <span id="studentEmail">Loading...</span></p>
-  <p id="status">Checking login...</p>
-</section>
+<div class="container">
 
-<section class="subject-section">
-  <h3>Available Subjects</h3>
-  <p>Select a subject to start your examination.</p>
+  <section class="welcome">
+    <h1>Welcome, <span id="studentName">Student</span>!</h1>
+    <p id="studentEmail">Loading email...</p>
+    <p style="margin-top:12px">
+      Learn • Practice • Test • Improve
+    </p>
+  </section>
 
-  <div class="subject-grid">
+  <h2 class="section-title">Available Subjects</h2>
 
-    <div class="subject-card">
-      <h4>Java</h4>
+  <div class="subjects">
+
+    <div class="card">
+      <h3>Java Programming</h3>
+      <p>20 MCQs | 30 Minutes</p>
       <button onclick="openJava()">Start Practice</button>
     </div>
 
-    <div class="subject-card">
-      <h4>Python</h4>
+    <div class="card">
+      <h3>Python Programming</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>DBMS</h4>
+    <div class="card">
+      <h3>DBMS</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>C++</h4>
+    <div class="card">
+      <h3>C++ Programming</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>Operating System</h4>
+    <div class="card">
+      <h3>Operating System</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>Computer Network</h4>
+    <div class="card">
+      <h3>Computer Network</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>Data Structures</h4>
+    <div class="card">
+      <h3>Data Structures</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
-    <div class="subject-card">
-      <h4>Computer Organization</h4>
+    <div class="card">
+      <h3>Computer Organization</h3>
+      <p>Practice Examination</p>
       <button disabled>Coming Soon</button>
     </div>
 
   </div>
-</section>
 
-<section class="history">
-  <h3>Exam History</h3>
-  <p>Your exam history feature will be available soon.</p>
-</section>
+  <section class="history">
+    <h2 class="section-title">Exam History</h2>
+    <p>Your completed exam results will be available here soon.</p>
+  </section>
+
+  <p id="status"></p>
 
 </div>
 
 <script type="module">
 
-import {
-  initializeApp,
-  getApps,
-  getApp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp, getApps, getApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
@@ -229,7 +234,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49S5HAtXc",
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
   authDomain: "smart-tech-exam-portal.firebaseapp.com",
   projectId: "smart-tech-exam-portal",
   storageBucket: "smart-tech-exam-portal.firebasestorage.app",
@@ -242,54 +247,44 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const studentName = document.getElementById("studentName");
-const studentEmail = document.getElementById("studentEmail");
-const status = document.getElementById("status");
-const logoutBtn = document.getElementById("logoutBtn");
-
 window.openJava = function() {
-  location.href = "java-exam.html";
+  window.location.href = "java-exam.html";
 };
 
 onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
-    location.replace("auth.html");
+    window.location.replace("auth.html");
     return;
   }
 
-  studentEmail.textContent = user.email || "";
-
   try {
-    const profileRef = doc(db, "students", user.uid);
-    const profileSnap = await getDoc(profileRef);
+    const studentRef = doc(db, "students", user.uid);
+    const studentSnap = await getDoc(studentRef);
 
-    if (profileSnap.exists()) {
-      studentName.textContent =
-        profileSnap.data().name || user.displayName || "Student";
-    } else {
-      studentName.textContent = user.displayName || "Student";
+    let name = user.displayName || "Student";
+
+    if (studentSnap.exists()) {
+      name = studentSnap.data().name || name;
     }
 
-    status.textContent = "Login successful!";
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("studentEmail").textContent = user.email || "";
 
   } catch (error) {
-    console.error(error);
-    studentName.textContent = user.displayName || "Student";
-    status.textContent = "Logged in. Profile could not be loaded.";
+    document.getElementById("status").textContent =
+      "Unable to load student details: " + error.message;
   }
 
 });
 
-logoutBtn.addEventListener("click", async () => {
-
+document.getElementById("logoutBtn").addEventListener("click", async () => {
   try {
     await signOut(auth);
-    location.replace("auth.html");
+    window.location.replace("auth.html");
   } catch (error) {
-    status.textContent = error.message;
+    document.getElementById("status").textContent = error.message;
   }
-
 });
 
 </script>
