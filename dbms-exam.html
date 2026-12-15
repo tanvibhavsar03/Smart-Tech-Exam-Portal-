@@ -1,1 +1,267 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS Online Examination</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#f4f0ff;color:#29233d;padding:15px}
+.container{max-width:850px;margin:auto}
+header,.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #ddd}
+h1{color:#7652bd;font-size:23px}
+h2{font-size:19px;margin:15px 0}
+.info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{background:#eee8ff;padding:9px 12px;border-radius:20px}
+#timer{background:#ffe6e6;color:#c62828;font-weight:bold}
+.progress{height:8px;background:#eee;margin:15px 0;border-radius:10px}
+#progressBar{height:8px;background:#8060c5;width:0;border-radius:10px}
+.option{display:block;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:10px}
+.option:has(input:checked){background:#eee8ff;border-color:#8060c5}
+.option input{margin-right:9px}
+button{padding:12px 16px;border:0;border-radius:9px;background:#8060c5;color:white;font-weight:bold;margin:5px}
+.secondary{background:#eee8ff;color:#6543a6}
+.danger{background:#d9534f}
+#numbers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#numbers button{width:40px;height:40px;padding:5px;background:#eee;color:#333}
+#numbers button.current{background:#8060c5;color:white}
+#numbers button.answered{border:2px solid green}
+#numbers button.review{background:#ffe4a8;color:#654300}
+#result{display:none}
+.review-item{padding:12px;border-bottom:1px solid #eee}
+.correct{color:green}
+.wrong{color:#c62828}
+.small{font-size:13px;color:#777;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>SMART TECH EXAM PORTAL</h1>
+<p>DBMS Online Examination</p>
+<div class="info">
+<span class="pill" id="studentName">Loading...</span>
+<span class="pill">20 Questions</span>
+<span class="pill" id="timer">30:00</span>
+</div>
+</header>
+
+<div id="loading" class="card">Checking login...</div>
+
+<div id="exam" style="display:none">
+<div class="card">
+<div class="info">
+<span class="pill" id="questionCount">Question 1 of 20</span>
+<span class="pill" id="answeredCount">Answered: 0</span>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+</div>
+
+<div class="card">
+<h2>Question Navigation</h2>
+<div id="numbers"></div>
+<p class="small">Purple: Current | Green: Answered | Yellow: Review</p>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button class="secondary" id="reviewBtn" onclick="toggleReview()">Mark for Review</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="danger" onclick="submitExam(false)">Submit Exam</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h1>Exam Completed!</h1>
+<h2 id="score"></h2>
+<p id="details"></p>
+<p id="saveStatus" class="small">Saving result...</p>
+<h2>Answer Review</h2>
+<div id="answerReview"></div>
+<button onclick="location.href='dashboard.html'">Go to Dashboard</button>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+authDomain:"smart-tech-exam-portal.firebaseapp.com",
+projectId:"smart-tech-exam-portal",
+storageBucket:"smart-tech-exam-portal.firebasestorage.app",
+messagingSenderId:"775962726286",
+appId:"1:775962726286:web:653a9015e0cf843f591edf",
+measurementId:"G-QZBDN2CDP6"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const questions=[
+{q:"What is DBMS?",o:["Database Management System","Data Backup Management System","Digital Base Management System","Data Basic Machine System"],a:0},
+{q:"Which is an example of DBMS?",o:["MS Word","MySQL","Paint","Notepad"],a:1},
+{q:"What is a database?",o:["Collection of related data","A programming language","An operating system","A web browser"],a:0},
+{q:"Which language is used to manage relational databases?",o:["HTML","CSS","SQL","Java"],a:2},
+{q:"What does SQL stand for?",o:["Structured Query Language","Simple Question Language","System Query List","Standard Quick Language"],a:0},
+{q:"Which key uniquely identifies a record?",o:["Foreign Key","Primary Key","Duplicate Key","Common Key"],a:1},
+{q:"Which key refers to the primary key of another table?",o:["Candidate Key","Super Key","Foreign Key","Alternate Key"],a:2},
+{q:"Which SQL command retrieves data?",o:["INSERT","UPDATE","SELECT","DELETE"],a:2},
+{q:"Which command is used to add records?",o:["INSERT","DROP","ALTER","SELECT"],a:0},
+{q:"Which command removes a table?",o:["UPDATE","DROP","INSERT","SELECT"],a:1},
+{q:"What is a row in a relational table called?",o:["Field","Attribute","Record","Domain"],a:2},
+{q:"What is a column in a table called?",o:["Tuple","Attribute","Record","Database"],a:1},
+{q:"Which clause filters records?",o:["ORDER BY","GROUP BY","WHERE","JOIN"],a:2},
+{q:"Which command changes existing records?",o:["UPDATE","CREATE","DROP","SELECT"],a:0},
+{q:"Which normal form removes repeating groups?",o:["1NF","2NF","3NF","BCNF"],a:0},
+{q:"What is a collection of related tables?",o:["Database","Query","Attribute","Tuple"],a:0},
+{q:"Which SQL command creates a table?",o:["MAKE TABLE","CREATE TABLE","ADD TABLE","NEW TABLE"],a:1},
+{q:"Which operation combines rows from tables?",o:["JOIN","DROP","DELETE","UPDATE"],a:0},
+{q:"What does DDL stand for?",o:["Data Definition Language","Data Design List","Database Data Link","Digital Definition Language"],a:0},
+{q:"Which property ensures a transaction is completed fully or not at all?",o:["Consistency","Isolation","Atomicity","Durability"],a:2}
+];
+
+let current=0;
+let answers=Array(20).fill(null);
+let marked=Array(20).fill(false);
+let student=null;
+let seconds=1800;
+let submitted=false;
+let timerInterval;
+
+const $=id=>document.getElementById(id);
+
+onAuthStateChanged(auth,async user=>{
+if(!user){location.href="auth.html";return;}
+try{
+student=user;
+const snap=await getDoc(doc(db,"students",user.uid));
+$("studentName").textContent=snap.exists()?snap.data().name:"Student";
+$("loading").style.display="none";
+$("exam").style.display="block";
+render();
+startTimer();
+}catch(e){
+$("loading").textContent="Error: "+e.message;
+}
+});
+
+function render(){
+const q=questions[current];
+$("questionCount").textContent=`Question ${current+1} of 20`;
+$("question").textContent=q.q;
+$("options").innerHTML="";
+q.o.forEach((option,index)=>{
+const label=document.createElement("label");
+label.className="option";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.checked=answers[current]===index;
+radio.addEventListener("change",()=>{
+answers[current]=index;
+renderNumbers();
+updateCounts();
+});
+label.append(radio,document.createTextNode(option));
+$("options").appendChild(label);
+});
+$("reviewBtn").textContent=marked[current]?"Remove Review":"Mark for Review";
+$("progressBar").style.width=((current+1)/20*100)+"%";
+renderNumbers();
+updateCounts();
+}
+
+function renderNumbers(){
+$("numbers").innerHTML="";
+questions.forEach((q,i)=>{
+const b=document.createElement("button");
+b.textContent=i+1;
+if(i===current)b.classList.add("current");
+if(answers[i]!==null)b.classList.add("answered");
+if(marked[i])b.classList.add("review");
+b.onclick=()=>{current=i;render();};
+$("numbers").appendChild(b);
+});
+}
+
+function updateCounts(){
+$("answeredCount").textContent="Answered: "+answers.filter(a=>a!==null).length;
+}
+
+window.nextQuestion=()=>{if(current<19){current++;render();}};
+window.previousQuestion=()=>{if(current>0){current--;render();}};
+window.toggleReview=()=>{marked[current]=!marked[current];render();};
+
+function startTimer(){
+timerInterval=setInterval(()=>{
+if(submitted)return;
+seconds--;
+$("timer").textContent=
+String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+String(seconds%60).padStart(2,"0");
+if(seconds<=0)submitExam(true);
+},1000);
+}
+
+window.submitExam=async timeExpired=>{
+if(submitted)return;
+if(!timeExpired&&!confirm("Are you sure you want to submit?"))return;
+submitted=true;
+clearInterval(timerInterval);
+
+const correct=answers.filter((a,i)=>a===questions[i].a).length;
+const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+const unanswered=answers.filter(a=>a===null).length;
+const percentage=Math.round(correct/20*100);
+
+$("exam").style.display="none";
+$("result").style.display="block";
+$("score").textContent=`Your Score: ${correct} / 20`;
+$("details").textContent=`Correct: ${correct} | Wrong: ${wrong} | Unanswered: ${unanswered} | Percentage: ${percentage}%`;
+
+questions.forEach((q,i)=>{
+const div=document.createElement("div");
+div.className="review-item";
+const p=document.createElement("p");
+p.className=answers[i]===q.a?"correct":"wrong";
+p.textContent="Your answer: "+(answers[i]===null?"Not answered":q.o[answers[i]]);
+const correctP=document.createElement("p");
+correctP.className="correct";
+correctP.textContent="Correct answer: "+q.o[q.a];
+const heading=document.createElement("b");
+heading.textContent=`Q${i+1}. ${q.q}`;
+div.append(heading,p,correctP);
+$("answerReview").appendChild(div);
+});
+
+try{
+await addDoc(collection(db,"examResults"),{
+uid:student.uid,
+studentName:$("studentName").textContent,
+email:student.email,
+subject:"DBMS",
+totalQuestions:20,
+correct,
+wrong,
+unanswered,
+percentage,
+submittedAt:serverTimestamp(),
+timeExpired
+});
+$("saveStatus").textContent="Result saved successfully!";
+}catch(e){
+$("saveStatus").textContent="Result save failed: "+e.message;
+}
+};
+</script>
+</body>
+</html>
+
