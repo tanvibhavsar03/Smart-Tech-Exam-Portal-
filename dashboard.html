@@ -322,7 +322,15 @@ footer {
 
 <script>
 function selectSubject(subject) {
-  alert(subject + " examination will be available soon!");
+
+  if (subject === "Java") {
+    window.location.href = "java-exam.html";
+  }
+
+  else {
+    alert(subject + " examination will be available soon!");
+  }
+
 }
 </script>
 
