@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Smart Tech Exam Portal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #faf8ff;
+  color: #302742;
+}
+
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 15px #30204412;
+}
+
+.logo {
+  color: #8061b5;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #756b83;
+}
+
+.logout {
+  background: #8061b5;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.welcome {
+  background: linear-gradient(135deg,#eee4ff,#faf7ff,#e5d8fa);
+  padding: 35px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+  color: #302044;
+}
+
+.welcome p {
+  color: #665a76;
+}
+
+.profile {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 18px #8061b510;
+}
+
+.profile h2 {
+  color: #60418f;
+  margin-bottom: 12px;
+}
+
+.profile p {
+  margin: 7px 0;
+  color: #756b83;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  margin-bottom: 20px;
+}
+
+.heading h2 {
+  font-size: 25px;
+}
+
+.heading p {
+  color: #756b83;
+  font-size: 14px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+}
+
+.subject {
+  background: white;
+  padding: 23px 15px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #e9e1f5;
+  transition: .2s;
+}
+
+.subject:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 20px #8061b522;
+}
+
+.subject .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.subject h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.subject p {
+  color: #756b83;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.subject button {
+  background: #8061b5;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.history {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 32px;
+  box-shadow: 0 4px 18px #8061b510;
+}
+
+.history h2 {
+  color: #60418f;
+  margin-bottom: 10px;
+}
+
+.history p {
+  color: #756b83;
+  font-size: 14px;
+}
+
+.status {
+  text-align: center;
+  color: #8061b5;
+  padding: 20px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  background: #302044;
+  color: white;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+@media(max-width:850px) {
+  .subject-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 14px 5%;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .welcome {
+    padding: 25px 18px;
+  }
+  .welcome h1 {
+    font-size: 23px;
+  }
+  .subject-grid {
+    gap: 11px;
+  }
+  .subject {
+    padding: 18px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    ✦ SMART TECH
+    <span>STUDENT DASHBOARD</span>
+  </div>
+
+  <button class="logout" id="logoutBtn">Logout ↗</button>
+</header>
+
+<div class="container">
+
+  <section class="welcome">
+    <h1>Welcome, <span id="studentName">Student</span>! 👋</h1>
+    <p>Ready to learn, practise and improve your performance?</p>
+  </section>
+
+  <section class="profile">
+    <h2>👤 My Profile</h2>
+    <p><strong>Student Name:</strong> <span id="profileName">Loading...</span></p>
+    <p><strong>Email Address:</strong> <span id="profileEmail">Loading...</span></p>
+    <p><strong>Account Status:</strong> Active</p>
+  </section>
+
+  <section>
+    <div class="heading">
+      <h2>📚 Available Subjects</h2>
+      <p>Select a subject to begin your preparation.</p>
+    </div>
+
+    <div class="subject-grid">
+
+      <div class="subject">
+        <div class="icon">☕</div>
+        <h3>Java</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('Java')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">🐍</div>
+        <h3>Python</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('Python')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">🗄️</div>
+        <h3>DBMS</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('DBMS')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">⚙️</div>
+        <h3>C++</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('C++')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">💻</div>
+        <h3>Operating System</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('Operating System')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">🌐</div>
+        <h3>Computer Network</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('Computer Network')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">🧩</div>
+        <h3>DSA</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('DSA')">Start Practice</button>
+      </div>
+
+      <div class="subject">
+        <div class="icon">🖥️</div>
+        <h3>COA</h3>
+        <p>20 MCQs • 30 Minutes</p>
+        <button onclick="selectSubject('COA')">Start Practice</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="history">
+    <h2>📊 Examination History</h2>
+    <p id="historyMessage">Your examination results will appear here after completing a test.</p>
+  </section>
+
+</div>
+
+<footer>
+  <h3>✦ SMART TECH EXAM PORTAL</h3>
+  <p>Learn • Practice • Test • Improve</p>
+  <p>Created by Tanvi Bhavsar © 2026</p>
+</footer>
+
+<script>
+function selectSubject(subject) {
+  alert(subject + " examination will be available soon!");
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4EKUpy2rCgfm-FspWyci2w49-S5HAtXc",
+  authDomain: "smart-tech-exam-portal.firebaseapp.com",
+  projectId: "smart-tech-exam-portal",
+  storageBucket: "smart-tech-exam-portal.firebasestorage.app",
+  messagingSenderId: "775962726286",
+  appId: "1:775962726286:web:653a9015e0cf843f591edf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    const name = user.displayName || "Student";
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileEmail").textContent = user.email || "Not available";
+  } else {
+    window.location.href = "auth.html";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.href = "auth.html";
+  } catch (error) {
+    alert("Logout failed: " + error.message);
+  }
+});
+</script>
+
+</body>
+</html>
