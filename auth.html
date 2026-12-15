@@ -311,6 +311,7 @@ async function googleLogin() {
     const result = await signInWithPopup(auth, provider);
     await saveStudent(result.user, result.user.displayName);
     showMessage("Google login successful!");
+    window.location.href = "dashboard.html";
   } catch (error) {
     showMessage(error.message);
   }
